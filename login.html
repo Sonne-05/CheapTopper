@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheapTopper Secure Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="promo-section">
+        <div class="promo-content">
+          <div class="promo-badge">NEW</div>
+          <h1>Master your craft with the best.</h1>
+          <p>Join 2M+ learners accessing high-quality courses.</p>
+          <img
+            src="https://cdni.iconscout.com/illustration/premium/thumb/online-learning-3677465-3078495.png"
+            alt="Login Art"
+          />
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-wrapper">
+          <div class="logo">Cheap<span class="highlight">Toppers</span></div>
+
+          <div class="toggle-box">
+            <button
+              id="loginTab"
+              class="toggle-btn active"
+              onclick="switchTab('login')"
+            >
+              Login
+            </button>
+            <button
+              id="signupTab"
+              class="toggle-btn"
+              onclick="switchTab('signup')"
+            >
+              Register
+            </button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleAuth(event, 'login')">
+            <div class="input-group">
+              <label>Email Address</label>
+              <div class="input-field">
+                <i class="fas fa-envelope icon"></i>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <div class="input-field">
+                <i class="fas fa-lock icon"></i>
+                <input
+                  type="password"
+                  name="password"
+                  id="loginPass"
+                  placeholder="Enter password"
+                  required
+                />
+                <i
+                  class="fas fa-eye toggle-pass"
+                  onclick="togglePassword('loginPass')"
+                ></i>
+              </div>
+              <div class="forgot-pass"><a href="#">Forgot password?</a></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span id="loginText">Login</span>
+              <div class="loader hidden" id="loginLoader"></div>
+            </button>
+          </form>
+
+          <form
+            id="signupForm"
+            class="hidden"
+            onsubmit="handleAuth(event, 'signup')"
+          >
+            <div class="input-group">
+              <label>Full Name</label>
+              <div class="input-field">
+                <i class="fas fa-user icon"></i>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="John Doe"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Email Address</label>
+              <div class="input-field">
+                <i class="fas fa-envelope icon"></i>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Create Password</label>
+              <div class="input-field">
+                <i class="fas fa-lock icon"></i>
+                <input
+                  type="password"
+                  name="password"
+                  id="signupPass"
+                  placeholder="Min 6 chars"
+                  required
+                  minlength="6"
+                />
+                <i
+                  class="fas fa-eye toggle-pass"
+                  onclick="togglePassword('signupPass')"
+                ></i>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span id="signupText">Create Account</span>
+              <div class="loader hidden" id="signupLoader"></div>
+            </button>
+          </form>
+
+          <div class="divider">OR CONTINUE WITH</div>
+
+          <div
+            id="google_btn"
+            style="display: flex; justify-content: center; margin-top: 15px"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      // --- UI LOGIC ---
+      function switchTab(tab) {
+        document
+          .getElementById("loginForm")
+          .classList.toggle("hidden", tab !== "login");
+        document
+          .getElementById("signupForm")
+          .classList.toggle("hidden", tab !== "signup");
+        document
+          .getElementById("loginTab")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("signupTab")
+          .classList.toggle("active", tab === "signup");
+      }
+
+      function togglePassword(fieldId) {
+        const input = document.getElementById(fieldId);
+        input.type = input.type === "password" ? "text" : "password";
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = `toast show ${type}`;
+        setTimeout(() => {
+          toast.className = toast.className.replace("show", "");
+        }, 3000);
+      }
+
+      // --- 3. GOOGLE LOGIN LOGIC ---
+      function handleGoogleLogin(response) {
+        console.log("Google Token:", response.credential);
+
+        // Send token to backend
+        fetch("http://localhost:3000/google-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: response.credential }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              showToast("Google Login Successful!", "success");
+
+              // Save Passport
+              localStorage.setItem("token", data.token);
+              localStorage.setItem("userName", data.user.name);
+
+              // Redirect
+              setTimeout(() => {
+                window.location.href = "index.html";
+              }, 1000);
+            } else {
+              showToast("Google Login Failed", "error");
+            }
+          })
+          .catch((err) => showToast("Server Error", "error"));
+      }
+
+      // Initialize Google Button
+      window.onload = function () {
+        google.accounts.id.initialize({
+          client_id: "YOUR_GOOGLE_CLIENT_ID_HERE", // <--- PASTE YOUR ID HERE
+          callback: handleGoogleLogin,
+        });
+
+        google.accounts.id.renderButton(document.getElementById("google_btn"), {
+          theme: "outline",
+          size: "large",
+          width: 350,
+        });
+      };
+
+      // --- BACKEND CONNECTION (Email/Pass) ---
+      async function handleAuth(e, type) {
+        e.preventDefault();
+        const form = e.target;
+        const btnText = document.getElementById(`${type}Text`);
+        const loader = document.getElementById(`${type}Loader`);
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        btnText.classList.add("hidden");
+        loader.classList.remove("hidden");
+
+        try {
+          const response = await fetch(`http://localhost:3000/${type}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showToast(result.message, "success");
+
+            if (type === "signup") {
+              setTimeout(() => switchTab("login"), 1500);
+              form.reset();
+            } else {
+              // --- 4. SUCCESS REDIRECT LOGIC ---
+              localStorage.setItem("token", result.data.token);
+              localStorage.setItem("userName", result.data.user.name);
+
+              setTimeout(() => {
+                // Redirect to Main Page
+                window.location.href = "index.html";
+              }, 1000);
+            }
+          } else {
+            showToast(result.message, "error");
+          }
+        } catch (error) {
+          showToast("Server connection failed", "error");
+        } finally {
+          btnText.classList.remove("hidden");
+          loader.classList.add("hidden");
+        }
+      }
+    </script>
+  </body>
+</html>

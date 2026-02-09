@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper 1 - Teaching & Research Aptitude | UGC NET Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+              paper1: "#4f46e5",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4f46e5;
+        border-radius: 3px;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #374151;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #4338ca;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-sm"
+  >
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm py-2">
+      <div class="container mx-auto px-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <a
+              href="index.html"
+              class="text-gray-600 dark:text-gray-300 hover:text-primary-600 p-1"
+            >
+              <i class="fas fa-arrow-left text-sm"></i>
+            </a>
+            <i class="fas fa-chalkboard-teacher text-paper1 text-lg"></i>
+            <div>
+              <h1 class="font-bold text-base">Paper 1</h1>
+              <p class="text-xs text-gray-600 dark:text-gray-400">
+                Teaching & Research Aptitude
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button
+              id="darkModeToggle"
+              class="p-1.5 rounded bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+            >
+              <i class="fas fa-moon dark:hidden text-xs"></i>
+              <i class="fas fa-sun hidden dark:block text-xs"></i>
+            </button>
+            <a href="index.html" class="text-xs hover:text-primary-600">
+              <i class="fas fa-home mr-1"></i> Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Progress Overview -->
+    <div class="container mx-auto px-3 py-4">
+      <div
+        class="bg-gradient-to-r from-paper1/10 to-purple-100 dark:from-gray-800 dark:to-gray-900 rounded-lg p-4 mb-6"
+      >
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div>
+            <h2 class="font-bold text-lg mb-1">Paper 1 Progress</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-xs">
+              Track your preparation across all units
+            </p>
+          </div>
+          <div class="mt-3 md:mt-0 text-center">
+            <div class="font-bold text-xl text-paper1" id="paper1Accuracy">
+              0%
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              Overall Accuracy
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-xs mb-1">
+            <span>Overall Progress</span>
+            <span id="paper1Progress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div
+              id="paper1ProgressBar"
+              class="bg-paper1 h-2 rounded-full transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit Grid -->
+    <main class="container mx-auto px-3 py-4">
+      <h2 class="font-bold text-lg mb-4">Unit-wise Practice</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Unit Cards -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit I</span
+                >
+                <h3 class="font-bold text-base mt-1">Teaching Aptitude</h3>
+              </div>
+              <i class="fas fa-chalkboard text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Teaching: Concept, Objectives, Levels, Learner's characteristics,
+              Methods
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit1Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit1ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-3"
+            >
+              <span
+                ><i class="fas fa-question-circle mr-1"></i>
+                <span id="unit1Attempted">0</span>/50</span
+              >
+              <span
+                ><i class="fas fa-percentage mr-1"></i>
+                <span id="unit1Accuracy">0</span>%</span
+              >
+            </div>
+            <a
+              href="units/p1-unit1.html"
+              class="block w-full text-center px-3 py-2 bg-paper1 text-white rounded font-medium hover:bg-paper1/90 transition-colors text-sm"
+            >
+              Start Practice
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit II -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit II</span
+                >
+                <h3 class="font-bold text-base mt-1">Research Aptitude</h3>
+              </div>
+              <i class="fas fa-search text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Research: Meaning, Types, Methods, Thesis writing, Research ethics
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit2Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit2ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-3"
+            >
+              <span
+                ><i class="fas fa-question-circle mr-1"></i>
+                <span id="unit2Attempted">0</span>/45</span
+              >
+              <span
+                ><i class="fas fa-percentage mr-1"></i>
+                <span id="unit2Accuracy">0</span>%</span
+              >
+            </div>
+            <a
+              href="units/p1-unit2.html"
+              class="block w-full text-center px-3 py-2 bg-paper1 text-white rounded font-medium hover:bg-paper1/90 transition-colors text-sm"
+            >
+              Start Practice
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit III -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit III</span
+                >
+                <h3 class="font-bold text-base mt-1">Comprehension</h3>
+              </div>
+              <i class="fas fa-brain text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Reading comprehension, Communication, Barriers, Mass media
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit3Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit3ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-3"
+            >
+              <span
+                ><i class="fas fa-question-circle mr-1"></i>
+                <span id="unit3Attempted">0</span>/40</span
+              >
+              <span
+                ><i class="fas fa-percentage mr-1"></i>
+                <span id="unit3Accuracy">0</span>%</span
+              >
+            </div>
+            <a
+              href="units/p1-unit3.html"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Coming Soon
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit IV -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit IV</span
+                >
+                <h3 class="font-bold text-base mt-1">Communication</h3>
+              </div>
+              <i class="fas fa-comments text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Communication: Meaning, Types, Classroom communication, ICT
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit4Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit4ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="units/p1-unit4.html"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Coming Soon
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit V -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit V</span
+                >
+                <h3 class="font-bold text-base mt-1">Mathematical Reasoning</h3>
+              </div>
+              <i class="fas fa-calculator text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Types of reasoning, Number series, Letter series, Codes,
+              Relationships
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit5Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit5ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Coming Soon
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit VI -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper1/10 text-paper1 rounded-full text-xs font-medium"
+                  >Unit VI</span
+                >
+                <h3 class="font-bold text-base mt-1">Logical Reasoning</h3>
+              </div>
+              <i class="fas fa-project-diagram text-paper1 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Understanding arguments, Deductive and inductive reasoning,
+              Analogies
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="unit6Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper1 h-1.5 rounded-full transition-all duration-500"
+                  id="unit6ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Coming Soon
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Practice Options -->
+      <div class="mt-8">
+        <h2 class="font-bold text-lg mb-4">Quick Practice</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div class="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded mr-3">
+                <i class="fas fa-clock text-yellow-600 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Previous Year Questions</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  2019-2023
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div class="p-2 bg-red-100 dark:bg-red-900/30 rounded mr-3">
+                <i class="fas fa-fire text-red-600 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Most Challenging</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  High difficulty questions
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div class="p-2 bg-green-100 dark:bg-green-900/30 rounded mr-3">
+                <i class="fas fa-bookmark text-green-600 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Bookmarked</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Your saved questions
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-8 py-4 border-t border-gray-200 dark:border-gray-800">
+      <div
+        class="container mx-auto px-3 text-center text-gray-600 dark:text-gray-400 text-xs"
+      >
+        <p>
+          © 2024 UGC NET Practice Platform - Paper 1: Teaching & Research
+          Aptitude
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Dark mode toggle
+      document
+        .getElementById("darkModeToggle")
+        .addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          localStorage.setItem(
+            "darkMode",
+            document.documentElement.classList.contains("dark"),
+          );
+        });
+
+      // Initialize dark mode
+      if (localStorage.getItem("darkMode") === "true") {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Sample analytics data
+      document.addEventListener("DOMContentLoaded", () => {
+        // Sample progress data
+        const unitProgress = {
+          unit1: 30,
+          unit2: 15,
+          unit3: 0,
+          unit4: 0,
+          unit5: 0,
+          unit6: 0,
+        };
+
+        // Update progress bars
+        Object.keys(unitProgress).forEach((unit) => {
+          const progressBar = document.getElementById(`${unit}ProgressBar`);
+          const progressText = document.getElementById(`${unit}Progress`);
+          if (progressBar && progressText) {
+            const progress = unitProgress[unit];
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}%`;
+          }
+        });
+
+        // Update overall paper progress
+        const overallProgress = Math.round(
+          Object.values(unitProgress).reduce((a, b) => a + b, 0) / 6,
+        );
+        const paper1ProgressBar = document.getElementById("paper1ProgressBar");
+        const paper1Progress = document.getElementById("paper1Progress");
+        if (paper1ProgressBar && paper1Progress) {
+          paper1ProgressBar.style.width = `${overallProgress}%`;
+          paper1Progress.textContent = `${overallProgress}%`;
+        }
+
+        // Update accuracy
+        const accuracy = 58; // Sample data
+        const paper1Accuracy = document.getElementById("paper1Accuracy");
+        if (paper1Accuracy) {
+          paper1Accuracy.textContent = `${accuracy}%`;
+        }
+
+        // Update unit attempted counts
+        const unit1Attempted = document.getElementById("unit1Attempted");
+        const unit1Accuracy = document.getElementById("unit1Accuracy");
+        const unit2Attempted = document.getElementById("unit2Attempted");
+        const unit2Accuracy = document.getElementById("unit2Accuracy");
+        const unit3Attempted = document.getElementById("unit3Attempted");
+        const unit3Accuracy = document.getElementById("unit3Accuracy");
+
+        if (unit1Attempted) unit1Attempted.textContent = "15";
+        if (unit1Accuracy) unit1Accuracy.textContent = "72";
+        if (unit2Attempted) unit2Attempted.textContent = "7";
+        if (unit2Accuracy) unit2Accuracy.textContent = "64";
+        if (unit3Attempted) unit3Attempted.textContent = "0";
+        if (unit3Accuracy) unit3Accuracy.textContent = "0";
+      });
+    </script>
+  </body>
+</html>

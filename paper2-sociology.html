@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper 2 - Sociology | UGC NET Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+              paper2: "#059669",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #059669;
+        border-radius: 3px;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #374151;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #047857;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-sm"
+  >
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm py-2">
+      <div class="container mx-auto px-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <a
+              href="index.html"
+              class="text-gray-600 dark:text-gray-300 hover:text-primary-600 p-1"
+            >
+              <i class="fas fa-arrow-left text-sm"></i>
+            </a>
+            <i class="fas fa-users text-paper2 text-lg"></i>
+            <div>
+              <h1 class="font-bold text-base">Paper 2 – Sociology</h1>
+              <p class="text-xs text-gray-600 dark:text-gray-400">
+                Complete Syllabus Coverage
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button
+              id="darkModeToggle"
+              class="p-1.5 rounded bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+            >
+              <i class="fas fa-moon dark:hidden text-xs"></i>
+              <i class="fas fa-sun hidden dark:block text-xs"></i>
+            </button>
+            <a href="index.html" class="text-xs hover:text-primary-600">
+              <i class="fas fa-home mr-1"></i> Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Progress Overview -->
+    <div class="container mx-auto px-3 py-4">
+      <div
+        class="bg-gradient-to-r from-paper2/10 to-emerald-100 dark:from-gray-800 dark:to-gray-900 rounded-lg p-4 mb-6"
+      >
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div>
+            <h2 class="font-bold text-lg mb-1">Sociology Progress</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-xs">
+              Master sociological concepts and thinkers
+            </p>
+          </div>
+          <div class="mt-3 md:mt-0 text-center">
+            <div class="font-bold text-xl text-paper2" id="paper2Accuracy">
+              0%
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              Overall Accuracy
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-xs mb-1">
+            <span>Overall Progress</span>
+            <span id="paper2Progress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div
+              id="paper2ProgressBar"
+              class="bg-paper2 h-2 rounded-full transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="container mx-auto px-3 py-4">
+      <h2 class="font-bold text-lg mb-4">Unit-wise Practice</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Unit 1 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 1</span
+                >
+                <h3 class="font-bold text-base mt-1">Sociological Theory</h3>
+              </div>
+              <i class="fas fa-brain text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Classical thinkers: Marx, Weber, Durkheim, Parsons, Merton
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit1Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit1ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-3"
+            >
+              <span
+                ><i class="fas fa-question-circle mr-1"></i>
+                <span id="p2unit1Attempted">0</span>/60</span
+              >
+              <span
+                ><i class="fas fa-percentage mr-1"></i>
+                <span id="p2unit1Accuracy">0</span>%</span
+              >
+            </div>
+            <a
+              href="units/p2-unit1 copy.html"
+              class="block w-full text-center px-3 py-2 bg-paper2 text-white rounded font-medium hover:bg-paper2/90 transition-colors text-sm"
+            >
+              Start Practice
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit 2 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 2</span
+                >
+                <h3 class="font-bold text-base mt-1">Research Methods</h3>
+              </div>
+              <i class="fas fa-search text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Quantitative & qualitative methods, Sampling, Data analysis
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit2Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit2ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="units/p2-unit2.html"
+              class="block w-full text-center px-3 py-2 bg-blue-500 text-white rounded font-medium hover:bg-green-500 transition-colors text-sm"
+            >
+              Practice Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit 3 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 3</span
+                >
+                <h3 class="font-bold text-base mt-1">Social Stratification</h3>
+              </div>
+              <i class="fas fa-layer-group text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Class, caste, gender, race, mobility, inequality theories
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit3Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit3ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="units/p2-unit3.html"
+              class="block w-full text-center px-3 py-2 bg-blue-500 text-white rounded font-medium hover:bg-green-500 transition-colors text-sm"
+            >
+              Start Practice
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit 4 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 4</span
+                >
+                <h3 class="font-bold text-base mt-1">Social Change</h3>
+              </div>
+              <i class="fas fa-exchange-alt text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Development, globalization, social movements, modernization
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit4Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit4ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="units/p2-unit4.html"
+              class="block w-full text-center px-3 py-2 bg-blue-500 text-white rounded font-medium hover:bg-green-500 transition-colors text-sm"
+            >
+              Start Practice
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit 5 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 5</span
+                >
+                <h3 class="font-bold text-base mt-1">Political Sociology</h3>
+              </div>
+              <i class="fas fa-landmark text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Power, state, democracy, citizenship, social movements
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit5Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit5ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="units/Test.html"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Testing Mode
+            </a>
+          </div>
+        </div>
+
+        <!-- Unit 6 -->
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+        >
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <span
+                  class="inline-block px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium"
+                  >Unit 6</span
+                >
+                <h3 class="font-bold text-base mt-1">Economic Sociology</h3>
+              </div>
+              <i class="fas fa-chart-line text-paper2 text-lg"></i>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-3 text-xs">
+              Market, labor, consumption, informal economy, economic
+              institutions
+            </p>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Progress</span>
+                <span class="font-medium" id="p2unit6Progress">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5"
+              >
+                <div
+                  class="bg-paper2 h-1.5 rounded-full transition-all duration-500"
+                  id="p2unit6ProgressBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="block w-full text-center px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm"
+            >
+              Coming Soon
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thinker-wise Practice Section -->
+      <div class="mt-8">
+        <h2 class="font-bold text-lg mb-4">Practice by Thinker</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-red-100 dark:bg-red-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-red-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Karl Marx</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  15 questions
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-blue-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Max Weber</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  12 questions
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-green-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Emile Durkheim</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  10 questions
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-purple-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Talcott Parsons</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  8 questions
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="https://www.remnote.com/w/674d52536d660573c5aa5a99/2026-wqOIFwu0h0lS1uEUo"
+            target="_blank"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-yellow-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Flashcards</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Better retention
+                </p>
+              </div>
+            </div>
+          </a>
+          <a
+            href="Automation Tool.html"
+            target="_blank"
+            class="bg-white dark:bg-gray-800 p-3 rounded shadow hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 rounded flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-user text-yellow-600 text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-sm">Tool</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Converter
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Practice Options -->
+      <div class="mt-8">
+        <h2 class="font-bold text-lg mb-4">Concept and Authors</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a
+            href="#"
+            class="bg-gradient-to-r from-paper2/10 to-emerald-100 dark:from-gray-800 dark:to-gray-900 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-paper2/20"
+          >
+            <div class="flex items-center mb-3">
+              <div class="p-2 bg-paper2/20 rounded mr-3">
+                <i class="fas fa-history text-paper2 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Direct Concepts Types</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Complete Syllabus Coverage
+                </p>
+              </div>
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              <i class="fas fa-calendar-alt mr-1"></i>All sessions
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h2 class="font-bold text-lg mb-4">Specialized Practice</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a
+            href="#"
+            class="bg-gradient-to-r from-paper2/10 to-emerald-100 dark:from-gray-800 dark:to-gray-900 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-paper2/20"
+          >
+            <div class="flex items-center mb-3">
+              <div class="p-2 bg-paper2/20 rounded mr-3">
+                <i class="fas fa-history text-paper2 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Previous Year Papers</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  2018-2023 complete papers
+                </p>
+              </div>
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              <i class="fas fa-calendar-alt mr-1"></i>June & December sessions
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-gradient-to-r from-yellow-50 to-amber-100 dark:from-gray-800 dark:to-gray-900 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-yellow-200 dark:border-yellow-800/30"
+          >
+            <div class="flex items-center mb-3">
+              <div class="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded mr-3">
+                <i class="fas fa-book text-yellow-600 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Conceptual Questions</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Theory & application based
+                </p>
+              </div>
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              <i class="fas fa-lightbulb mr-1"></i>Focus on understanding
+            </div>
+          </a>
+          <a
+            href="#"
+            class="bg-gradient-to-r from-red-50 to-pink-100 dark:from-gray-800 dark:to-gray-900 p-4 rounded-lg shadow hover:shadow-md transition-shadow border border-red-200 dark:border-red-800/30"
+          >
+            <div class="flex items-center mb-3">
+              <div class="p-2 bg-red-100 dark:bg-red-900/30 rounded mr-3">
+                <i class="fas fa-fire text-red-600 text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">High Difficulty Set</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-400">
+                  Challenging questions
+                </p>
+              </div>
+            </div>
+            <div class="text-xs text-gray-600 dark:text-gray-400">
+              <i class="fas fa-bolt mr-1"></i>Advanced level practice
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-8 py-4 border-t border-gray-200 dark:border-gray-800">
+      <div
+        class="container mx-auto px-3 text-center text-gray-600 dark:text-gray-400 text-xs"
+      >
+        <p>© 2024 UGC NET Practice Platform - Paper 2: Sociology</p>
+        <p class="mt-1">
+          Follows UGC NET official syllabus and examination pattern
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Dark mode toggle
+      document
+        .getElementById("darkModeToggle")
+        .addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          localStorage.setItem(
+            "darkMode",
+            document.documentElement.classList.contains("dark"),
+          );
+        });
+
+      // Initialize dark mode
+      if (localStorage.getItem("darkMode") === "true") {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Sample analytics data - replace with actual analytics.js functionality
+      document.addEventListener("DOMContentLoaded", () => {
+        // Sample progress data
+        const unitProgress = {
+          unit1: 25,
+          unit2: 0,
+          unit3: 0,
+          unit4: 0,
+          unit5: 0,
+          unit6: 0,
+        };
+
+        // Update progress bars
+        Object.keys(unitProgress).forEach((unit) => {
+          const progressBar = document.getElementById(`p2${unit}ProgressBar`);
+          const progressText = document.getElementById(`p2${unit}Progress`);
+          if (progressBar && progressText) {
+            const progress = unitProgress[unit];
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}%`;
+          }
+        });
+
+        // Update overall paper progress
+        const overallProgress = Math.round(
+          Object.values(unitProgress).reduce((a, b) => a + b, 0) / 6,
+        );
+        const paper2ProgressBar = document.getElementById("paper2ProgressBar");
+        const paper2Progress = document.getElementById("paper2Progress");
+        if (paper2ProgressBar && paper2Progress) {
+          paper2ProgressBar.style.width = `${overallProgress}%`;
+          paper2Progress.textContent = `${overallProgress}%`;
+        }
+
+        // Update accuracy
+        const accuracy = 42; // Sample data
+        const paper2Accuracy = document.getElementById("paper2Accuracy");
+        if (paper2Accuracy) {
+          paper2Accuracy.textContent = `${accuracy}%`;
+        }
+
+        // Update unit 1 attempted count
+        const unit1Attempted = document.getElementById("p2unit1Attempted");
+        const unit1Accuracy = document.getElementById("p2unit1Accuracy");
+        if (unit1Attempted) unit1Attempted.textContent = "15";
+        if (unit1Accuracy) unit1Accuracy.textContent = "68";
+      });
+    </script>
+  </body>
+</html>

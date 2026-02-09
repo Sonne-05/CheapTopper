@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UGC NET Practice Platform | Exam Preparation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Configuration -->
+    <script>
+      // --- THE GATEKEEPER ---
+      // 1. Check if the user has a token
+      const token = localStorage.getItem("token");
+
+      // 2. If NO token, kick them back to login page
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      // 3. (Optional) Function to Logout
+      function logout() {
+        localStorage.removeItem("token"); // Destroy the passport
+        window.location.href = "login.html"; // Go back to login
+      }
+    </script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+              paper1: "#4f46e5",
+              paper2: "#059669",
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 3px;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #374151;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #2563eb;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-sm"
+  >
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm py-2">
+      <div class="container mx-auto px-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <i
+              class="fas fa-graduation-cap text-primary-600 dark:text-primary-400 text-lg"
+            ></i>
+            <h1 class="font-bold text-base">
+              UGC NET
+              <span class="text-primary-600 dark:text-primary-400"
+                >Practice</span
+              >
+            </h1>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button
+              id="darkModeToggle"
+              class="p-1.5 rounded bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+            >
+              <i class="fas fa-moon dark:hidden text-xs"></i>
+              <i class="fas fa-sun hidden dark:block text-xs"></i>
+            </button>
+            <div class="flex items-center space-x-2 text-xs">
+              <i class="fas fa-user-circle"></i>
+              <span>Guest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="py-8 md:py-12 bg-gradient-to-r from-primary-50 to-blue-50 dark:from-gray-800 dark:to-gray-900"
+    >
+      <div class="container mx-auto px-3 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-3">
+          Master UGC NET with Smart Practice
+        </h2>
+        <p
+          class="text-gray-600 dark:text-gray-300 mb-6 max-w-3xl mx-auto text-sm"
+        >
+          Comprehensive question bank with detailed explanations, progress
+          tracking, and exam-focused analytics
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <div class="bg-white dark:bg-gray-800 rounded p-3 shadow">
+            <i class="fas fa-chart-line text-paper1 text-lg mb-1"></i>
+            <h3 class="font-medium text-sm">Progress Tracking</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">
+              Monitor your improvement
+            </p>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded p-3 shadow">
+            <i class="fas fa-book-open text-paper2 text-lg mb-1"></i>
+            <h3 class="font-medium text-sm">Unit-wise Practice</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">
+              Focus on specific topics
+            </p>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded p-3 shadow">
+            <i class="fas fa-clock text-primary-600 text-lg mb-1"></i>
+            <h3 class="font-medium text-sm">Previous Year Questions</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">
+              Real exam patterns
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-3 py-6">
+      <h2 class="text-xl font-bold text-center mb-6">Choose Your Paper</h2>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Paper 1 Card -->
+        <a href="paper1.html" class="group">
+          <div
+            class="bg-gradient-to-br from-paper1/10 to-purple-100 dark:from-paper1/20 dark:to-gray-500 rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-paper1/20"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span
+                  class="inline-block px-3 py-0.5 bg-paper1 text-white rounded-full text-xs font-medium"
+                  >General Paper</span
+                >
+                <h3 class="font-bold text-lg mt-1">Paper 1</h3>
+                <p class="text-gray-600 dark:text-gray-300 mt-1 text-xs">
+                  Teaching & Research Aptitude
+                </p>
+              </div>
+              <i
+                class="fas fa-chalkboard-teacher text-2xl text-paper1 group-hover:scale-110 transition-transform"
+              ></i>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>10 Comprehensive Units</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>Previous Year Questions</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>Detailed Explanations</span>
+              </div>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700"
+            >
+              <div class="text-center">
+                <span
+                  class="inline-flex items-center px-3 py-1.5 bg-paper1 text-white rounded font-medium hover:bg-paper1/90 transition-colors text-sm"
+                >
+                  Start Practice
+                  <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Paper 2 Sociology Card -->
+        <a href="paper2-sociology.html" class="group">
+          <div
+            class="bg-gradient-to-br from-paper2/10 to-emerald-100 dark:from-paper2/20 dark:to-gray-800 rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-paper2/20"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span
+                  class="inline-block px-3 py-0.5 bg-paper2 text-white rounded-full text-xs font-medium"
+                  >Subject Paper</span
+                >
+                <h3 class="font-bold text-lg mt-1">Paper 2 – Sociology</h3>
+                <p class="text-gray-600 dark:text-gray-300 mt-1 text-xs">
+                  Complete Syllabus Coverage
+                </p>
+              </div>
+              <i
+                class="fas fa-users text-2xl text-paper2 group-hover:scale-110 transition-transform"
+              ></i>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>10 Detailed Units</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>Thinker-wise Practice</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2 text-xs"></i>
+                <span>Conceptual Analysis</span>
+              </div>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700"
+            >
+              <div class="text-center">
+                <span
+                  class="inline-flex items-center px-3 py-1.5 bg-paper2 text-white rounded font-medium hover:bg-paper2/90 transition-colors text-sm"
+                >
+                  Start Practice
+                  <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="max-w-4xl mx-auto mt-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+            <div class="flex items-center">
+              <div
+                class="p-2 bg-primary-100 dark:bg-primary-900/30 rounded mr-3"
+              >
+                <i class="fas fa-question-circle text-primary-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg" id="totalQuestions">0</h4>
+                <p class="text-gray-600 dark:text-gray-400 text-xs">
+                  Total Questions
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+            <div class="flex items-center">
+              <div class="p-2 bg-green-100 dark:bg-green-900/30 rounded mr-3">
+                <i class="fas fa-chart-bar text-green-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg" id="accuracyRate">0%</h4>
+                <p class="text-gray-600 dark:text-gray-400 text-xs">
+                  Overall Accuracy
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
+            <div class="flex items-center">
+              <div class="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded mr-3">
+                <i class="fas fa-clock text-yellow-600"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg" id="timeSpent">0h</h4>
+                <p class="text-gray-600 dark:text-gray-400 text-xs">
+                  Time Practiced
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-4 mt-8">
+      <div class="container mx-auto px-3">
+        <div class="text-center">
+          <p class="mb-3 text-xs">
+            © 2026 UGC NET Practice Platform. Developed by Sanjeet Gadaba.
+          </p>
+          <div class="flex justify-center space-x-4 text-xs">
+            <a href="#" class="hover:text-primary-400 transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="hover:text-primary-400 transition-colors"
+              >Terms of Use</a
+            >
+            <a href="#" class="hover:text-primary-400 transition-colors"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Dark mode toggle
+      document
+        .getElementById("darkModeToggle")
+        .addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          localStorage.setItem(
+            "darkMode",
+            document.documentElement.classList.contains("dark"),
+          );
+        });
+
+      // Initialize dark mode
+      if (localStorage.getItem("darkMode") === "true") {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Update homepage stats
+      document.addEventListener("DOMContentLoaded", () => {
+        // Sample data - replace with actual analytics
+        const totalQuestions = 1250;
+        const accuracyRate = 72;
+        const timeSpent = 45; // in hours
+
+        document.getElementById("totalQuestions").textContent =
+          totalQuestions.toLocaleString();
+        document.getElementById("accuracyRate").textContent =
+          accuracyRate + "%";
+        document.getElementById("timeSpent").textContent = timeSpent + "h";
+      });
+    </script>
+  </body>
+</html>

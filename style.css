@@ -1,0 +1,286 @@
+:root {
+  --primary: #08bd80;
+  --primary-hover: #06a06c;
+  --dark: #1e293b;
+  --gray: #64748b;
+  --light: #f1f5f9;
+  --danger: #ef4444;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--light);
+  height: 100vh;
+  margin: 0;
+}
+.hidden {
+  display: none !important;
+}
+
+/* Layout */
+.main-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.promo-section {
+  flex: 1;
+  background: #e0f2fe;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+.form-section {
+  flex: 1;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Promo Area */
+.promo-content h1 {
+  color: var(--dark);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+.promo-content img {
+  max-width: 80%;
+  margin-top: 20px;
+}
+.promo-badge {
+  background: var(--primary);
+  color: white;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Form Elements */
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 30px;
+}
+.highlight {
+  color: var(--primary);
+}
+
+.toggle-box {
+  display: flex;
+  background: var(--light);
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--gray);
+  font-weight: 600;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.toggle-btn.active {
+  background: white;
+  color: var(--primary);
+  shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.input-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 45px;
+  transition: 0.2s;
+}
+.input-field:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(8, 189, 128, 0.1);
+}
+.input-field input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+  margin-left: 10px;
+}
+.input-field .icon {
+  color: #94a3b8;
+}
+.toggle-pass {
+  cursor: pointer;
+  color: #94a3b8;
+}
+
+.forgot-pass {
+  text-align: right;
+  margin-top: 5px;
+  font-size: 0.8rem;
+}
+.forgot-pass a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 45px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.submit-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  color: var(--gray);
+  font-size: 0.75rem;
+  margin: 25px 0;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+.divider::before {
+  margin-right: 10px;
+}
+.divider::after {
+  margin-left: 10px;
+}
+
+.social-login {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.2s;
+}
+.social-login:hover {
+  background: #f8fafc;
+}
+
+/* Toast & Loader */
+.toast {
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 16px;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  font-size: 14px;
+}
+.toast.show {
+  visibility: visible;
+  animation:
+    fadein 0.5s,
+    fadeout 0.5s 2.5s;
+}
+.toast.success {
+  background-color: var(--primary);
+}
+.toast.error {
+  background-color: var(--danger);
+}
+
+.loader {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 3px solid white;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fadein {
+  from {
+    bottom: 0;
+    opacity: 0;
+  }
+  to {
+    bottom: 30px;
+    opacity: 1;
+  }
+}
+@keyframes fadeout {
+  from {
+    bottom: 30px;
+    opacity: 1;
+  }
+  to {
+    bottom: 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-section {
+    display: none;
+  }
+}

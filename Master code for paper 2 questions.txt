@@ -1,0 +1,2846 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper 2 - Unit 1: Sociological Theory | UGC NET Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#0b121b",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+              paper2: "#059669",
+              correct: "#10b981",
+              incorrect: "#ef4444",
+              review: "#f59e0b",
+              pyq: "#8b5cf6",
+              conceptual: "#06b6d4",
+              application: "#f97316",
+              assertion: "#ec4899",
+              match: "#a855f7",
+            },
+            backgroundImage: {
+              "gradient-progress":
+                "linear-gradient(90deg, #059669 0%, #10b981 100%)",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .question-container {
+        min-height: 320px;
+        transition: all 0.3s ease;
+      }
+      .option {
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .option:hover {
+        transform: translateX(3px);
+        background-color: rgba(5, 150, 105, 0.05);
+      }
+      .option.selected {
+        border-color: #059669;
+        background-color: #d1fae5;
+      }
+      .option.correct {
+        border-color: #10b981;
+        background-color: #d1fae5;
+      }
+      .option.incorrect {
+        border-color: #ef4444;
+        background-color: #fee2e2;
+      }
+      .explanation {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+      .explanation.show {
+        max-height: 500px;
+      }
+      /* Custom scrollbar */
+      #questionsList::-webkit-scrollbar {
+        width: 4px;
+      }
+      #questionsList::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 8px;
+      }
+      #questionsList::-webkit-scrollbar-thumb {
+        background: #059669;
+        border-radius: 8px;
+      }
+      .dark #questionsList::-webkit-scrollbar-track {
+        background: #374151;
+      }
+      .dark #questionsList::-webkit-scrollbar-thumb {
+        background: #047857;
+      }
+      /* Gradient Progress Bar */
+      .progress-gradient {
+        background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+      }
+      /* Difficulty Badges */
+      .badge-easy {
+        background-color: #10b981;
+        color: white;
+      }
+      .badge-medium {
+        background-color: #f59e0b;
+        color: white;
+      }
+      .badge-hard {
+        background-color: #ef4444;
+        color: white;
+      }
+      /* Question Type Borders */
+      .border-type-paper2 {
+        border-left: 4px solid #059669;
+      }
+      .border-type-pyq {
+        border-left: 4px solid #8b5cf6;
+      }
+      .border-type-conceptual {
+        border-left: 4px solid #06b6d4;
+      }
+      .border-type-application {
+        border-left: 4px solid #f97316;
+      }
+      .border-type-assertion {
+        border-left: 4px solid #ec4899;
+      }
+      /* Match table styles */
+      .match-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      .match-table th,
+      .match-table td {
+        border: 1px solid #e5e7eb;
+        padding: 0.5rem;
+        text-align: left;
+      }
+      .dark .match-table th,
+      .dark .match-table td {
+        border-color: #4b5563;
+      }
+      .match-table th {
+        background-color: #f9fafb;
+      }
+      .dark .match-table th {
+        background-color: #374151;
+      }
+      /* Statement list styles */
+      .statement-list {
+        background-color: #f8fafc;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      .dark .statement-list {
+        background-color: #1f2937;
+      }
+      .statement-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+      }
+      .statement-letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background-color: #059669;
+        color: white;
+        border-radius: 50%;
+        font-weight: bold;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+      }
+      /* Gradient Buttons */
+      .btn-gradient {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: white;
+      }
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      }
+      /* Compact styles */
+      .compact-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.875rem;
+      }
+      .compact-card {
+        padding: 1rem;
+      }
+      /* Animation for notifications */
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .notification {
+        animation: slideIn 0.3s ease-out;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 text-sm"
+  >
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm py-2">
+      <div class="container mx-auto px-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <a
+              href="../paper2-sociology.html"
+              class="text-gray-600 dark:text-gray-300 hover:text-primary-600 p-1"
+            >
+              <i class="fas fa-arrow-left text-sm"></i>
+            </a>
+            <i class="fas fa-users text-paper2 text-lg"></i>
+            <div>
+              <h1 class="font-bold text-base">Paper 2 - Unit 1</h1>
+              <p class="text-xs text-gray-600 dark:text-gray-400">
+                Sociological Theory
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button
+              id="darkModeToggle"
+              class="p-1.5 rounded bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+              aria-label="Toggle dark mode"
+            >
+              <i class="fas fa-moon dark:hidden text-xs"></i>
+              <i class="fas fa-sun hidden dark:block text-xs"></i>
+            </button>
+            <div class="hidden md:flex items-center space-x-3">
+              <div class="text-xs">
+                <i class="fas fa-clock mr-1"></i>
+                <span id="timer">00:00</span>
+              </div>
+              <button
+                id="timerToggle"
+                class="text-xs hover:text-primary-600 p-1"
+              >
+                <i class="fas fa-pause" id="timerIcon"></i>
+              </button>
+              <a
+                href="../paper2-sociology.html"
+                class="text-xs hover:text-primary-600"
+              >
+                <i class="fas fa-home mr-1"></i> Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="fixed top-4 right-4 z-50 hidden">
+      <div
+        class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-3 notification border-l-4 border-green-500"
+      >
+        <div class="flex items-center">
+          <i class="fas fa-check-circle text-green-500 mr-2"></i>
+          <span id="notificationText" class="text-sm"></span>
+          <button
+            onclick="
+              document
+                .getElementById('notificationToast')
+                .classList.add('hidden')
+            "
+            class="ml-4 text-gray-400 hover:text-gray-600"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-3 py-4">
+      <div class="flex flex-col lg:flex-row gap-4">
+        <!-- Left Column - Question Panel -->
+        <div class="lg:w-2/3">
+          <!-- Progress Header -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-4">
+            <div class="flex flex-wrap justify-between items-center mb-3">
+              <div>
+                <h2 class="font-bold text-lg">Sociological Theory</h2>
+                <p class="text-gray-600 dark:text-gray-300 text-xs">
+                  Unit 1 - Classical & Contemporary Thinkers
+                </p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <div class="hidden md:block">
+                  <button
+                    id="shuffleQuestions"
+                    class="compact-btn bg-purple-100 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded text-xs font-medium hover:bg-purple-200 dark:hover:bg-purple-800/30"
+                  >
+                    <i class="fas fa-random mr-1"></i>Shuffle
+                  </button>
+                </div>
+                <button
+                  id="bookmarkToggle"
+                  class="p-1.5 text-yellow-500 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 rounded"
+                  aria-label="Bookmark question"
+                >
+                  <i class="far fa-bookmark text-sm"></i>
+                </button>
+                <button
+                  id="markForReview"
+                  class="compact-btn bg-review/10 text-review rounded text-xs font-medium hover:bg-review/20"
+                >
+                  <i class="fas fa-flag mr-1"></i> Review
+                </button>
+                <button
+                  id="resetSessionBtn"
+                  class="compact-btn bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded text-xs font-medium hover:bg-red-200 dark:hover:bg-red-800/30"
+                >
+                  <i class="fas fa-redo mr-1"></i> Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Enhanced Progress Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+              <div class="text-center p-2 bg-gray-100 dark:bg-gray-700 rounded">
+                <div class="font-bold text-lg" id="currentQuestion">1</div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Current
+                </div>
+              </div>
+              <div class="text-center p-2 bg-gray-100 dark:bg-gray-700 rounded">
+                <div class="font-bold text-lg" id="totalQuestionsCount">5</div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Total
+                </div>
+              </div>
+              <div class="text-center p-2 bg-gray-100 dark:bg-gray-700 rounded">
+                <div class="font-bold text-lg" id="accuracy">0%</div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Accuracy
+                </div>
+              </div>
+              <div class="text-center p-2 bg-gray-100 dark:bg-gray-700 rounded">
+                <div class="font-bold text-lg" id="timePerQuestion">0s</div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Avg. Time
+                </div>
+              </div>
+              <div class="text-center p-2 bg-gray-100 dark:bg-gray-700 rounded">
+                <div class="font-bold text-lg" id="completion">0%</div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Completed
+                </div>
+              </div>
+            </div>
+
+            <!-- Gradient Progress Bar -->
+            <div class="mb-3">
+              <div class="flex justify-between text-xs mb-1">
+                <span>Session Progress</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div
+                class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5"
+              >
+                <div
+                  id="progressBar"
+                  class="progress-gradient h-2.5 rounded-full transition-all duration-500"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Container -->
+          <div
+            class="question-container bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-4 border-type-paper2"
+            id="questionCard"
+          >
+            <!-- Question meta info -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span
+                class="px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs font-medium border border-paper2/20"
+                id="questionType"
+                >PYQ</span
+              >
+              <span
+                class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded-full text-xs"
+                id="questionYear"
+                >2022</span
+              >
+              <span
+                class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded-full text-xs"
+                id="questionTopic"
+                >Karl Marx</span
+              >
+              <span
+                class="px-2 py-0.5 badge-medium rounded-full text-xs"
+                id="questionDifficulty"
+                >Medium</span
+              >
+              <span
+                class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full text-xs ml-auto"
+                id="questionTime"
+              >
+                <i class="fas fa-clock mr-1"></i><span>0s</span>
+              </span>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-4" id="questionContent">
+              <h3 class="font-semibold text-base mb-2" id="questionText">
+                Loading question...
+              </h3>
+            </div>
+
+            <!-- Options -->
+            <div class="space-y-2 mb-4" id="optionsContainer">
+              <div
+                class="text-center py-4 text-gray-500 text-xs"
+                id="loadingOptions"
+              >
+                <i class="fas fa-spinner fa-spin mr-1"></i> Loading options...
+              </div>
+            </div>
+
+            <!-- Explanation -->
+            <div class="explanation mb-3" id="explanationContainer">
+              <div
+                class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-3 rounded"
+              >
+                <div class="flex justify-between items-center mb-1">
+                  <h4
+                    class="font-bold text-blue-700 dark:text-blue-300 text-xs"
+                  >
+                    <i class="fas fa-lightbulb mr-1"></i>Explanation
+                  </h4>
+                  <button
+                    id="copyExplanation"
+                    class="text-xs text-blue-600 hover:text-blue-800"
+                    title="Copy explanation"
+                  >
+                    <i class="far fa-copy"></i>
+                  </button>
+                </div>
+                <p
+                  id="explanationText"
+                  class="text-blue-800 dark:text-blue-200 text-xs"
+                ></p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-2 justify-between">
+              <div class="flex gap-2">
+                <button
+                  id="prevBtn"
+                  class="compact-btn bg-gray-200 dark:bg-gray-700 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled
+                >
+                  <i class="fas fa-arrow-left mr-1"></i>Prev
+                </button>
+                <button
+                  id="nextBtn"
+                  class="compact-btn btn-gradient rounded font-medium"
+                >
+                  Next<i class="fas fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  id="submitBtn"
+                  class="compact-btn bg-green-600 text-white rounded font-medium hover:bg-green-700"
+                >
+                  Submit
+                </button>
+                <button
+                  id="showExplanation"
+                  class="compact-btn bg-blue-600 text-white rounded font-medium hover:bg-blue-700"
+                >
+                  <i class="fas fa-eye mr-1"></i>Explanation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enhanced Quick Stats -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="font-bold text-sm">Session Statistics</h3>
+              <button
+                id="viewDetailedStats"
+                class="text-xs text-paper2 hover:text-paper2/80"
+              >
+                <i class="fas fa-chart-bar mr-1"></i>View Details
+              </button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+              <div
+                class="text-center p-2 bg-green-50 dark:bg-green-900/20 rounded border border-green-200 dark:border-green-800"
+              >
+                <div
+                  class="font-bold text-green-600 text-base"
+                  id="correctCount"
+                >
+                  0
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Correct (<span id="correctPercent">0%</span>)
+                </div>
+              </div>
+              <div
+                class="text-center p-2 bg-red-50 dark:bg-red-900/20 rounded border border-red-200 dark:border-red-800"
+              >
+                <div
+                  class="font-bold text-red-600 text-base"
+                  id="incorrectCount"
+                >
+                  0
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Incorrect (<span id="incorrectPercent">0%</span>)
+                </div>
+              </div>
+              <div
+                class="text-center p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded border border-yellow-200 dark:border-yellow-800"
+              >
+                <div
+                  class="font-bold text-yellow-600 text-base"
+                  id="skippedCount"
+                >
+                  0
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Skipped (<span id="skippedPercent">0%</span>)
+                </div>
+              </div>
+              <div
+                class="text-center p-2 bg-purple-50 dark:bg-purple-900/20 rounded border border-purple-200 dark:border-purple-800"
+              >
+                <div
+                  class="font-bold text-purple-600 text-base"
+                  id="reviewCount"
+                >
+                  0
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  For Review
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Performance -->
+            <div
+              class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700"
+            >
+              <h4 class="font-medium text-xs mb-1">Topic Performance</h4>
+              <div class="flex flex-wrap gap-1" id="topicPerformance">
+                <!-- Topic performance will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Questions List & Filters -->
+        <div class="lg:w-1/3">
+          <!-- Filters -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mb-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-sm">Filters</h3>
+              <span
+                class="text-xs text-gray-600 dark:text-gray-400"
+                id="activeFiltersCount"
+                >0 active</span
+              >
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Thinker</label>
+                <select
+                  id="thinkerFilter"
+                  class="w-full p-1.5 bg-gray-100 dark:bg-gray-700 rounded text-sm border border-gray-300 dark:border-gray-600"
+                >
+                  <option value="all">All Thinkers</option>
+                  <option value="Karl Marx">Karl Marx</option>
+                  <option value="Max Weber">Max Weber</option>
+                  <option value="Emile Durkheim">Emile Durkheim</option>
+                  <option value="Talcott Parsons">Talcott Parsons</option>
+                  <option value="Robert Merton">Robert Merton</option>
+                  <option value="Georg Simmel">Georg Simmel</option>
+                  <option value="Michel Foucault">Michel Foucault</option>
+                  <option value="Pierre Bourdieu">Pierre Bourdieu</option>
+                  <option value="Anthony Giddens">Anthony Giddens</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1"
+                  >Question Type</label
+                >
+                <select
+                  id="typeFilter"
+                  class="w-full p-1.5 bg-gray-100 dark:bg-gray-700 rounded text-sm border border-gray-300 dark:border-gray-600"
+                >
+                  <option value="all">All Types</option>
+                  <option value="PYQ">Previous Year Questions</option>
+                  <option value="Conceptual">Conceptual</option>
+                  <option value="Application">Application Based</option>
+                  <option value="Assertion">Assertion Based</option>
+                  <option value="Match">Match the Following</option>
+                  <option value="Multiple">Multiple Correct</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Difficulty</label>
+                <select
+                  id="difficultyFilter"
+                  class="w-full p-1.5 bg-gray-100 dark:bg-gray-700 rounded text-sm border border-gray-300 dark:border-gray-600"
+                >
+                  <option value="all">All Levels</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Year Range</label>
+                <select
+                  id="yearFilter"
+                  class="w-full p-1.5 bg-gray-100 dark:bg-gray-700 rounded text-sm border border-gray-300 dark:border-gray-600"
+                >
+                  <option value="all">All Years</option>
+                  <option value="2023-2024">2023-2024</option>
+                  <option value="2020-2022">2020-2022</option>
+                  <option value="2015-2019">2015-2019</option>
+                  <option value="2010-2014">2010-2014</option>
+                  <option value="before-2010">Before 2010</option>
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  id="applyFilters"
+                  class="flex-1 compact-btn btn-gradient rounded font-medium"
+                >
+                  Apply Filters
+                </button>
+                <button
+                  id="resetFilters"
+                  class="flex-1 compact-btn bg-gray-200 dark:bg-gray-700 rounded font-medium hover:bg-gray-300 dark:hover:bg-gray-600"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Questions List -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-sm">Questions List</h3>
+              <div class="flex items-center gap-2">
+                <span
+                  class="text-xs text-gray-600 dark:text-gray-400"
+                  id="filteredCount"
+                  >5 questions</span
+                >
+                <button
+                  id="toggleListStyle"
+                  class="text-xs text-gray-500 hover:text-gray-700"
+                  title="Toggle view"
+                >
+                  <i class="fas fa-th"></i>
+                </button>
+              </div>
+            </div>
+            <div
+              class="grid grid-cols-5 gap-1.5 max-h-80 overflow-y-auto p-1"
+              id="questionsList"
+            >
+              <!-- Question numbers will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Enhanced Thinker Info -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 mt-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-sm">Current Thinker</h3>
+              <button
+                id="copyThinkerInfo"
+                class="text-xs text-paper2 hover:text-paper2/80"
+                title="Copy thinker info"
+              >
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+            <div class="flex items-center mb-3" id="currentThinkerInfo">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-paper2 to-green-500 rounded-lg flex items-center justify-center mr-3 shadow"
+              >
+                <i class="fas fa-user-graduate text-white text-lg"></i>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold text-sm" id="thinkerName">
+                  Select a question
+                </h4>
+                <p
+                  class="text-xs text-gray-600 dark:text-gray-400"
+                  id="thinkerContributions"
+                ></p>
+                <div class="flex items-center gap-1 mt-1">
+                  <span
+                    class="text-xs px-1.5 py-0.5 bg-paper2/10 text-paper2 rounded"
+                    id="thinkerPeriod"
+                  ></span>
+                  <span
+                    class="text-xs px-1.5 py-0.5 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded"
+                    id="thinkerSchool"
+                  ></span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed"
+              id="thinkerDescription"
+            >
+              Select a question to see detailed information about the
+              sociological thinker.
+            </div>
+            <div
+              class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700"
+            >
+              <h4 class="font-medium text-xs mb-1">Key Concepts</h4>
+              <div class="flex flex-wrap gap-1" id="keyConcepts">
+                <!-- Key concepts will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Statistics Modal -->
+    <div
+      id="statsModal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden"
+    >
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl"
+        >
+          <div
+            class="flex justify-between items-center p-4 border-b dark:border-gray-700"
+          >
+            <h3 class="font-bold text-lg">Detailed Statistics</h3>
+            <button
+              onclick="
+                document.getElementById('statsModal').classList.add('hidden')
+              "
+              class="text-gray-400 hover:text-gray-600"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div class="p-3 bg-gray-50 dark:bg-gray-900 rounded">
+                <div class="text-2xl font-bold text-paper2" id="modalAccuracy">
+                  0%
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Overall Accuracy
+                </div>
+              </div>
+              <div class="p-3 bg-gray-50 dark:bg-gray-900 rounded">
+                <div class="text-2xl font-bold text-blue-600" id="modalTime">
+                  00:00
+                </div>
+                <div class="text-xs text-gray-600 dark:text-gray-400">
+                  Total Time
+                </div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <h4 class="font-medium text-sm mb-2">
+                  Performance by Difficulty
+                </h4>
+                <div class="space-y-2" id="difficultyStats"></div>
+              </div>
+              <div>
+                <h4 class="font-medium text-sm mb-2">Performance by Thinker</h4>
+                <div class="space-y-2" id="thinkerStats"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Data -->
+    <div class="hidden" id="questionsData">
+      <!-- Existing questions from original file -->
+      <!-- Question Data -->
+      <div class="hidden" id="questionsData">
+        <!-- Question 600 - Statement Based Assertion Question -->
+        <div
+          class="question"
+          data-id="600"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Education Policy"
+          data-thinker="Multiple"
+          data-year="2023"
+          data-type="Assertion"
+          data-difficulty="easy"
+        >
+          <div class="q-text">
+            <p class="mb-3">
+              <strong>Statement I:</strong> According to NEP-2020, all funding
+              agencies of Research in the country will merge into a single
+              entity – National Research Foundation (NRF).
+            </p>
+            <p class="mb-3">
+              <strong>Statement II:</strong> The main objective of NRF is to
+              <strong>catalyze</strong> quality research in our country.
+            </p>
+            <p class="mt-4 font-medium text-sm">
+              In light of the above statements, choose the correct answer from
+              the options below:
+            </p>
+          </div>
+
+          <!-- Styled display for users -->
+          <div class="statement-list mb-4">
+            <div class="statement-item">
+              <span class="statement-letter">i</span>
+              <span class="text-sm"
+                >Both Statement I and Statement II are true</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">ii</span>
+              <span class="text-sm"
+                >Both Statement I and Statement II are false</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">iii</span>
+              <span class="text-sm"
+                >Statement I is <strong>true</strong> but Statement II is
+                false</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">iv</span>
+              <span class="text-sm"
+                >Statement I is <strong>false</strong> but Statement II is
+                true</span
+              >
+            </div>
+          </div>
+
+          <!-- Hidden options for quiz engine -->
+          <ul class="options" style="display: none">
+            <li data-correct="true">
+              i. Both Statement I and Statement II are true
+            </li>
+            <li>ii. Both Statement I and Statement II are false</li>
+            <li>iii. Statement I is true but Statement II is false</li>
+            <li>iv. Statement I is false but Statement II is true</li>
+          </ul>
+
+          <div class="explanation">
+            <p>
+              <strong>Correct Answer:</strong> i. Both Statement I and Statement
+              II are true
+            </p>
+            <p class="mt-2 text-sm">
+              NEP 2020 (Section 17.9) proposes the creation of an NRF to "seed,
+              grow and facilitate research" by merging various competitive
+              research grants. Its primary objective, as stated in the policy,
+              is to catalyze and strengthen the research ecosystem across all
+              disciplines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 601 - Another Example with Different Format -->
+        <div
+          class="question"
+          data-id="601"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Research Methodology"
+          data-thinker="Multiple"
+          data-year="2022"
+          data-type="Assertion"
+          data-difficulty="medium"
+        >
+          <div class="q-text">
+            <p class="mb-3">
+              <strong>Assertion (A):</strong> In sociological research,
+              participant observation provides more valid data than structured
+              questionnaires.
+            </p>
+            <p class="mb-3">
+              <strong>Reason (R):</strong> Participant observation allows
+              researchers to understand the context and meaning behind social
+              actions.
+            </p>
+            <p class="mt-4 font-medium text-sm">
+              In light of the above statements, choose the correct answer from
+              the options below:
+            </p>
+          </div>
+
+          <!-- Alternative statement list format -->
+          <div class="statement-list mb-4">
+            <div class="statement-item">
+              <span class="statement-letter">A</span>
+              <span class="text-sm"
+                >Both A and R are true, and R is the correct explanation of
+                A</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">B</span>
+              <span class="text-sm"
+                >Both A and R are true, but R is NOT the correct explanation of
+                A</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">C</span>
+              <span class="text-sm">A is true but R is false</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">D</span>
+              <span class="text-sm">A is false but R is true</span>
+            </div>
+          </div>
+
+          <!-- Hidden options -->
+          <ul class="options" style="display: none">
+            <li data-correct="true">
+              Both A and R are true, and R is the correct explanation of A
+            </li>
+            <li>
+              Both A and R are true, but R is NOT the correct explanation of A
+            </li>
+            <li>A is true but R is false</li>
+            <li>A is false but R is true</li>
+          </ul>
+
+          <div class="explanation">
+            <p>
+              <strong>Correct Answer:</strong> Both A and R are true, and R is
+              the correct explanation of A
+            </p>
+            <p class="mt-2 text-sm">
+              Participant observation is considered more valid in understanding
+              social contexts because it allows researchers to observe behavior
+              in natural settings and understand the meanings behind actions,
+              which structured questionnaires may miss. The reason correctly
+              explains why participant observation provides more valid data.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 602 - Match the Following (Table Format) -->
+        <div
+          class="question"
+          data-id="602"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Kinship"
+          data-thinker="Kinship Theory"
+          data-year="2022"
+          data-type="Match"
+          data-difficulty="medium"
+        >
+          <div class="q-text">
+            <p class="mb-4 font-semibold">90. Match the LIST-I with LIST-II</p>
+
+            <div class="overflow-x-auto mb-4">
+              <table
+                class="w-full border-collapse border border-gray-300 dark:border-gray-600"
+              >
+                <thead>
+                  <tr class="bg-gray-100 dark:bg-gray-800">
+                    <th
+                      class="border border-gray-300 dark:border-gray-600 p-3 text-left font-semibold text-paper2"
+                    >
+                      LIST - I (Kinship Terms)
+                    </th>
+                    <th
+                      class="border border-gray-300 dark:border-gray-600 p-3 text-left font-semibold text-paper2"
+                    >
+                      LIST - II (Descriptions)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                  >
+                    <td
+                      class="border-r border-gray-300 dark:border-gray-600 p-3"
+                    >
+                      <span class="font-medium">(a) Cognates</span>
+                    </td>
+                    <td class="p-3">
+                      <span class="font-medium">(I)</span> Those who are related
+                      to person by marriage
+                    </td>
+                  </tr>
+                  <tr
+                    class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                  >
+                    <td
+                      class="border-r border-gray-300 dark:border-gray-600 p-3"
+                    >
+                      <span class="font-medium">(b) Lineal</span>
+                    </td>
+                    <td class="p-3">
+                      <span class="font-medium">(II)</span> It indicates the
+                      side of the kinship group
+                    </td>
+                  </tr>
+                  <tr
+                    class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                  >
+                    <td
+                      class="border-r border-gray-300 dark:border-gray-600 p-3"
+                    >
+                      <span class="font-medium">(c) Lateral</span>
+                    </td>
+                    <td class="p-3">
+                      <span class="font-medium">(III)</span> It refers to the
+                      line of the kinship group
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+                    <td
+                      class="border-r border-gray-300 dark:border-gray-600 p-3"
+                    >
+                      <span class="font-medium">(d) Affinal</span>
+                    </td>
+                    <td class="p-3">
+                      <span class="font-medium">(IV)</span> All the people who
+                      are related by blood in any way to an individual
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="mt-4 text-sm font-medium">
+              Choose the correct matching from the options below:
+            </p>
+          </div>
+
+          <ul class="options">
+            <li>A. (a)-(III), (b)-(IV), (c)-(I), (d)-(II)</li>
+            <li data-correct="true">
+              B. (a)-(IV), (b)-(III), (c)-(II), (d)-(I)
+            </li>
+            <li>C. (a)-(II), (b)-(I), (c)-(IV), (d)-(III)</li>
+            <li>D. (a)-(I), (b)-(II), (c)-(IV), (d)-(III)</li>
+          </ul>
+
+          <div class="explanation">
+            <p class="font-semibold mb-2">
+              Correct Answer: B. (a)-(IV), (b)-(III), (c)-(II), (d)-(I)
+            </p>
+            <ul class="list-disc pl-5 mt-2 text-sm space-y-1">
+              <li>
+                <strong>Cognates (a) - (IV):</strong> All the people who are
+                related by blood in any way to an individual
+              </li>
+              <li>
+                <strong>Lineal (b) - (III):</strong> It refers to the line of
+                the kinship group (direct line ancestors/descendants)
+              </li>
+              <li>
+                <strong>Lateral (c) - (II):</strong> It indicates the side of
+                the kinship group (collateral relatives like siblings, cousins)
+              </li>
+              <li>
+                <strong>Affinal (d) - (I):</strong> Those who are related to
+                person by marriage (in-laws)
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Question 603 - Multiple Correct Question -->
+        <div
+          class="question"
+          data-id="603"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Sociological Theories"
+          data-thinker="Multiple"
+          data-year="2021"
+          data-type="Multiple"
+          data-difficulty="hard"
+        >
+          <div class="q-text">
+            <p class="mb-3">
+              Which of the following are characteristics of functionalist theory
+              in sociology?
+            </p>
+          </div>
+
+          <div class="statement-list mb-4">
+            <div class="statement-item">
+              <span class="statement-letter">a</span>
+              <span class="text-sm">Emphasizes social stability and order</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">b</span>
+              <span class="text-sm">Focuses on social conflict and change</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">c</span>
+              <span class="text-sm"
+                >Views society as a system of interconnected parts</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">d</span>
+              <span class="text-sm"
+                >Studies how social structures meet social needs</span
+              >
+            </div>
+          </div>
+
+          <p class="mb-3 text-sm font-medium">
+            Choose the correct answer from the options given below:
+          </p>
+
+          <ul class="options">
+            <li>A and B only</li>
+            <li>B and C only</li>
+            <li data-correct="true">A, C and D only</li>
+            <li>A, B and D only</li>
+          </ul>
+
+          <div class="explanation">
+            <p><strong>Correct Answer:</strong> A, C and D only</p>
+            <p class="mt-2 text-sm">
+              Functionalist theory (associated with Durkheim and Parsons)
+              emphasizes social stability (A), views society as a system of
+              interconnected parts (C), and studies how social structures meet
+              social needs (D). It does NOT focus on social conflict and change
+              (B), which is characteristic of conflict theory.
+            </p>
+          </div>
+        </div>
+
+        <!-- Existing questions from original file -->
+        <!-- Question 1 - Marx -->
+        <div
+          class="question"
+          data-id="1"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Karl Marx"
+          data-thinker="Karl Marx"
+          data-year="2022"
+          data-type="PYQ"
+          data-difficulty="medium"
+        >
+          <p class="q-text">
+            According to Karl Marx, class struggle arises from:
+          </p>
+          <ul class="options">
+            <li data-correct="true">Relations of production</li>
+            <li>Means of consumption</li>
+            <li>Social mobility</li>
+            <li>Cultural diffusion</li>
+          </ul>
+          <div class="explanation">
+            Marx argues that class struggle originates from relations of
+            production, specifically the conflict between owners of means of
+            production (bourgeoisie) and workers (proletariat).
+          </div>
+        </div>
+
+        <!-- Question 2 - Weber -->
+        <div
+          class="question"
+          data-id="2"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Max Weber"
+          data-thinker="Max Weber"
+          data-year="2021"
+          data-type="PYQ"
+          data-difficulty="medium"
+        >
+          <p class="q-text">Max Weber's concept of 'verstehen' refers to:</p>
+          <ul class="options">
+            <li>Statistical analysis of social facts</li>
+            <li data-correct="true">
+              Understanding subjective meanings of social action
+            </li>
+            <li>Economic determination of social structure</li>
+            <li>Evolutionary stages of society</li>
+          </ul>
+          <div class="explanation">
+            Verstehen (German for "understanding") is Weber's methodological
+            approach that emphasizes understanding social action through
+            interpretation of subjective meanings individuals attach to their
+            actions.
+          </div>
+        </div>
+
+        <!-- Question 3 - Durkheim -->
+        <div
+          class="question"
+          data-id="3"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Emile Durkheim"
+          data-thinker="Emile Durkheim"
+          data-year="2020"
+          data-type="PYQ"
+          data-difficulty="hard"
+        >
+          <p class="q-text">Durkheim's concept of 'anomie' refers to:</p>
+          <ul class="options">
+            <li>Normal division of labor</li>
+            <li>Mechanical solidarity</li>
+            <li data-correct="true">
+              Normlessness or lack of social regulation
+            </li>
+            <li>Collective consciousness</li>
+          </ul>
+          <div class="explanation">
+            Anomie is a state of normlessness that occurs when social
+            regulations break down, often during periods of rapid social change,
+            leading to deviant behavior and social instability.
+          </div>
+        </div>
+
+        <!-- Question 4 - Parsons -->
+        <div
+          class="question"
+          data-id="4"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Talcott Parsons"
+          data-thinker="Talcott Parsons"
+          data-year="2023"
+          data-type="Conceptual"
+          data-difficulty="hard"
+        >
+          <p class="q-text">
+            In Parsons' AGIL scheme, the 'A' function refers to:
+          </p>
+          <ul class="options">
+            <li data-correct="true">Adaptation</li>
+            <li>Goal attainment</li>
+            <li>Integration</li>
+            <li>Latency pattern maintenance</li>
+          </ul>
+          <div class="explanation">
+            In Parsons' AGIL paradigm, A stands for Adaptation - the system's
+            need to adapt to its environment and transform resources to meet its
+            needs.
+          </div>
+        </div>
+
+        <!-- Question 5 - Merton -->
+        <div
+          class="question"
+          data-id="5"
+          data-paper="paper2"
+          data-unit="Unit 1"
+          data-topic="Robert Merton"
+          data-thinker="Robert Merton"
+          data-year="2019"
+          data-type="PYQ"
+          data-difficulty="easy"
+        >
+          <p class="q-text">
+            Robert Merton's strain theory posits that deviance results from:
+          </p>
+          <ul class="options">
+            <li>Biological factors</li>
+            <li data-correct="true">
+              Discrepancy between cultural goals and institutional means
+            </li>
+            <li>Psychological disorders</li>
+            <li>Genetic predisposition</li>
+          </ul>
+          <div class="explanation">
+            Merton's strain theory argues that deviance occurs when there's a
+            disconnect between culturally approved goals (like wealth) and the
+            legitimate means available to achieve them.
+          </div>
+        </div>
+      </div>
+      <!-- Match the Following Question -->
+      <div
+        class="question"
+        data-id="90"
+        data-paper="paper2"
+        data-unit="Unit 1"
+        data-topic="Kinship"
+        data-thinker="Kinship Theory"
+        data-year="2022"
+        data-type="Match"
+        data-difficulty="medium"
+      >
+        <div class="q-text">
+          <p class="mb-4"><strong>90. Match the LIST-I with LIST-II</strong></p>
+
+          <!-- Table layout matching the image -->
+          <div class="overflow-x-auto mb-4">
+            <table
+              class="w-full border-collapse border border-gray-300 dark:border-gray-600"
+            >
+              <thead>
+                <tr class="bg-gray-100 dark:bg-gray-800">
+                  <th
+                    class="border border-gray-300 dark:border-gray-600 p-3 text-left font-semibold text-paper2"
+                  >
+                    LIST - I (Kinship Terms)
+                  </th>
+                  <th
+                    class="border border-gray-300 dark:border-gray-600 p-3 text-left font-semibold text-paper2"
+                  >
+                    LIST - II (Descriptions)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                >
+                  <td class="border-r border-gray-300 dark:border-gray-600 p-3">
+                    <span class="font-medium">(a) Cognates</span>
+                  </td>
+                  <td class="p-3">
+                    <span class="font-medium">(I)</span> Those who are related
+                    to person by marriage
+                  </td>
+                </tr>
+                <tr
+                  class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                >
+                  <td class="border-r border-gray-300 dark:border-gray-600 p-3">
+                    <span class="font-medium">(b) Lineal</span>
+                  </td>
+                  <td class="p-3">
+                    <span class="font-medium">(II)</span> It indicates the side
+                    of the kinship group
+                  </td>
+                </tr>
+                <tr
+                  class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
+                >
+                  <td class="border-r border-gray-300 dark:border-gray-600 p-3">
+                    <span class="font-medium">(c) Lateral</span>
+                  </td>
+                  <td class="p-3">
+                    <span class="font-medium">(III)</span> It refers to the line
+                    of the kinship group
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+                  <td class="border-r border-gray-300 dark:border-gray-600 p-3">
+                    <span class="font-medium">(d) Affinal</span>
+                  </td>
+                  <td class="p-3">
+                    <span class="font-medium">(IV)</span> All the people who are
+                    related by blood in any way to an individual
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-4 text-sm font-medium">
+            Choose the correct matching from the options below:
+          </p>
+        </div>
+
+        <ul class="options mt-3">
+          <li>A. (a)-(III), (b)-(IV), (c)-(I), (d)-(II)</li>
+          <li data-correct="true">B. (a)-(IV), (b)-(III), (c)-(II), (d)-(I)</li>
+          <li>C. (a)-(II), (b)-(I), (c)-(IV), (d)-(III)</li>
+          <li>D. (a)-(I), (b)-(II), (c)-(IV), (d)-(III)</li>
+        </ul>
+
+        <div class="explanation">
+          <p class="font-semibold mb-2">
+            Correct Answer: B. (a)-(IV), (b)-(III), (c)-(II), (d)-(I)
+          </p>
+          <ul class="list-disc pl-5 mt-2 text-sm space-y-1">
+            <li>
+              <strong>Cognates (a) - (IV):</strong> All the people who are
+              related by blood in any way to an individual
+            </li>
+            <li>
+              <strong>Lineal (b) - (III):</strong> It refers to the line of the
+              kinship group (direct line ancestors/descendants)
+            </li>
+            <li>
+              <strong>Lateral (c) - (II):</strong> It indicates the side of the
+              kinship group (collateral relatives like siblings, cousins)
+            </li>
+            <li>
+              <strong>Affinal (d) - (I):</strong> Those who are related to
+              person by marriage (in-laws)
+            </li>
+          </ul>
+        </div>
+        <!-- Question 562 -->
+        <div
+          class="question"
+          data-id="562"
+          data-paper="paper1"
+          data-unit="Unit I"
+          data-topic="ICT in Education"
+          data-year="NA"
+          data-type="Assertion"
+          data-difficulty="medium"
+        >
+          <p class="q-text">
+            Which of the following are correct in the case of Learning
+            Management System (LMS)?
+          </p>
+
+          <div class="statement-list">
+            <div class="statement-item">
+              <span class="statement-letter">a</span>
+              <span class="text-sm">LMS is a software</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">b</span>
+              <span class="text-sm"
+                >LMS can be used for virtual teacher-student groups</span
+              >
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">c</span>
+              <span class="text-sm">LMS is a hardware</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">d</span>
+              <span class="text-sm">LMS can be used for online quizzes</span>
+            </div>
+            <div class="statement-item">
+              <span class="statement-letter">e</span>
+              <span class="text-sm"
+                >LMS can be used for making instructional websites</span
+              >
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <p class="mb-2 font-medium text-sm">
+              Choose the correct answer from the options given below:
+            </p>
+            <ul class="options">
+              <li>A, B and E only</li>
+              <li>B, C and D only</li>
+              <li data-correct="true">A, B and D only</li>
+              <li>A, B, D and E only</li>
+            </ul>
+          </div>
+
+          <div class="explanation">
+            LMS is a software platform, not hardware. It supports virtual
+            teacher-student interaction, online quizzes, assignments, and
+            tracking of learners. It is not generally used for creating
+            instructional websites.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Implementation -->
+    <script>
+      // Enhanced Quiz Engine for Paper 2
+      const quizEngine = {
+        currentQuestionIndex: 0,
+        questions: [],
+        filteredQuestions: [],
+        userAnswers: {},
+        userTimeSpent: {},
+        questionStartTime: null,
+        bookmarks: new Set(),
+        markedForReview: new Set(),
+        sessionStats: {
+          correct: 0,
+          incorrect: 0,
+          skipped: 0,
+          totalAnswered: 0,
+          topicPerformance: {},
+          thinkerPerformance: {},
+          difficultyPerformance: {
+            easy: { correct: 0, total: 0 },
+            medium: { correct: 0, total: 0 },
+            hard: { correct: 0, total: 0 },
+          },
+        },
+        timer: 0,
+        timerInterval: null,
+        isTimerRunning: true,
+        topicColors: {
+          "Karl Marx": "#dc2626",
+          "Max Weber": "#059669",
+          "Emile Durkheim": "#3b82f6",
+          "Talcott Parsons": "#8b5cf6",
+          "Robert Merton": "#f59e0b",
+          "Classical Thinkers": "#06b6d4",
+          Multiple: "#64748b",
+        },
+        thinkerInfo: {
+          "Karl Marx": {
+            contributions: "Class struggle, Historical materialism, Alienation",
+            description:
+              "German philosopher and economist who developed conflict theory and analyzed capitalism through historical materialism. His work focuses on class struggle, alienation, surplus value, and dialectical materialism.",
+            period: "1818-1883",
+            school: "Conflict Theory",
+            keyConcepts: [
+              "Class Struggle",
+              "Historical Materialism",
+              "Alienation",
+              "Surplus Value",
+              "Dialectical Materialism",
+            ],
+          },
+          "Max Weber": {
+            contributions: "Social action, Bureaucracy, Protestant ethic",
+            description:
+              "German sociologist known for theories on social action, bureaucracy, and the Protestant work ethic. Emphasized verstehen (interpretive understanding) and developed ideal types for sociological analysis.",
+            period: "1864-1920",
+            school: "Interpretive Sociology",
+            keyConcepts: [
+              "Verstehen",
+              "Ideal Type",
+              "Bureaucracy",
+              "Protestant Ethic",
+              "Social Action",
+            ],
+          },
+          "Emile Durkheim": {
+            contributions: "Social facts, Anomie, Division of labor",
+            description:
+              "French sociologist who established sociology as an academic discipline. Developed concepts of social facts, anomie, and collective consciousness. Distinguished between mechanical and organic solidarity.",
+            period: "1858-1917",
+            school: "Structural Functionalism",
+            keyConcepts: [
+              "Social Facts",
+              "Anomie",
+              "Collective Consciousness",
+              "Mechanical/Organic Solidarity",
+              "Division of Labor",
+            ],
+          },
+          "Talcott Parsons": {
+            contributions: "Structural functionalism, AGIL scheme",
+            description:
+              "American sociologist who developed structural functionalism. Known for AGIL paradigm, social systems theory, pattern variables, and the sick role concept in medical sociology.",
+            period: "1902-1979",
+            school: "Structural Functionalism",
+            keyConcepts: [
+              "AGIL Paradigm",
+              "Pattern Variables",
+              "Social Systems",
+              "Sick Role",
+              "Action Theory",
+            ],
+          },
+          "Robert Merton": {
+            contributions: "Strain theory, Middle-range theories",
+            description:
+              "American sociologist who developed strain theory and concepts of manifest/latent functions, reference groups, role models, and self-fulfilling prophecy. Advocated for middle-range theories.",
+            period: "1910-2003",
+            school: "Structural Functionalism",
+            keyConcepts: [
+              "Strain Theory",
+              "Manifest/Latent Functions",
+              "Reference Groups",
+              "Role Models",
+              "Self-Fulfilling Prophecy",
+            ],
+          },
+          Multiple: {
+            contributions: "Various sociological theories",
+            description:
+              "Questions covering multiple sociological thinkers and their contributions to different theoretical perspectives in sociology.",
+            period: "Various",
+            school: "Multiple Schools",
+            keyConcepts: [
+              "Comparative Analysis",
+              "Theoretical Synthesis",
+              "Cross-Thinker Concepts",
+            ],
+          },
+        },
+
+        init() {
+          this.loadQuestions();
+          this.setupEventListeners();
+          this.startTimer();
+          this.updateDisplay();
+          this.initializeDataPersistence();
+          this.setupKeyboardShortcuts();
+        },
+
+        loadQuestions() {
+          const questionsData = document.getElementById("questionsData");
+          const questionElements = questionsData.querySelectorAll(".question");
+
+          questionElements.forEach((q, index) => {
+            const options = this.extractOptionsUniversal(q);
+
+            this.questions.push({
+              id: q.dataset.id,
+              paper: q.dataset.paper,
+              unit: q.dataset.unit,
+              topic: q.dataset.topic,
+              thinker: q.dataset.thinker,
+              year: q.dataset.year,
+              type: q.dataset.type,
+              difficulty: q.dataset.difficulty,
+              text: q.querySelector(".q-text").textContent.trim(),
+              htmlContent: q.querySelector(".q-text").innerHTML,
+              options: options,
+              explanation: q.querySelector(".explanation").textContent.trim(),
+              explanationHtml: q.querySelector(".explanation").innerHTML,
+              index: index,
+              hasStatementList: q.querySelector(".statement-list") !== null,
+              hasMatchTable: q.querySelector(".match-table") !== null,
+              statementList:
+                q.querySelector(".statement-list")?.innerHTML || null,
+              matchTable: q.querySelector(".match-table")?.innerHTML || null,
+            });
+          });
+
+          this.filteredQuestions = [...this.questions];
+          this.updateTotalQuestionsCount();
+          this.generateQuestionsList();
+          this.showNotification(
+            `Loaded ${this.questions.length} questions for Sociological Theory`,
+          );
+        },
+
+        extractOptionsUniversal(q) {
+          // Try multiple methods to extract options
+          let options = [];
+
+          // Method 1: Check for hidden options list
+          const hiddenOptions = q.querySelector(
+            ".options[style*='display: none']",
+          );
+          if (hiddenOptions) {
+            options = Array.from(hiddenOptions.querySelectorAll("li")).map(
+              (li, i) => ({
+                text: li.textContent.trim(),
+                correct: li.dataset.correct === "true",
+                id: i + 1,
+                letter: String.fromCharCode(65 + i),
+              }),
+            );
+          }
+
+          // Method 2: Check for visible options list
+          if (options.length === 0) {
+            const visibleOptions = q.querySelector(
+              ".options:not([style*='display: none'])",
+            );
+            if (visibleOptions) {
+              options = Array.from(visibleOptions.querySelectorAll("li")).map(
+                (li, i) => ({
+                  text: li.textContent.trim(),
+                  correct: li.dataset.correct === "true",
+                  id: i + 1,
+                  letter: String.fromCharCode(65 + i),
+                }),
+              );
+            }
+          }
+
+          // Method 3: If no options found, provide default options for the type
+          if (options.length === 0) {
+            options = this.getDefaultOptionsForType(q.dataset.type);
+          }
+
+          return options;
+        },
+
+        getDefaultOptionsForType(type) {
+          const defaultOptions = {
+            PYQ: [
+              { text: "Option A", correct: false, id: 1, letter: "A" },
+              { text: "Option B", correct: true, id: 2, letter: "B" },
+              { text: "Option C", correct: false, id: 3, letter: "C" },
+              { text: "Option D", correct: false, id: 4, letter: "D" },
+            ],
+            Assertion: [
+              {
+                text: "Both A and R are true, and R is the correct explanation of A",
+                correct: true,
+                id: 1,
+                letter: "A",
+              },
+              {
+                text: "Both A and R are true, but R is NOT the correct explanation of A",
+                correct: false,
+                id: 2,
+                letter: "B",
+              },
+              {
+                text: "A is true but R is false",
+                correct: false,
+                id: 3,
+                letter: "C",
+              },
+              {
+                text: "A is false but R is true",
+                correct: false,
+                id: 4,
+                letter: "D",
+              },
+            ],
+            Match: [
+              {
+                text: "1-b, 2-c, 3-a, 4-d",
+                correct: false,
+                id: 1,
+                letter: "A",
+              },
+              { text: "1-b, 2-a, 3-c, 4-d", correct: true, id: 2, letter: "B" },
+              {
+                text: "1-c, 2-b, 3-a, 4-d",
+                correct: false,
+                id: 3,
+                letter: "C",
+              },
+              {
+                text: "1-d, 2-a, 3-b, 4-c",
+                correct: false,
+                id: 4,
+                letter: "D",
+              },
+            ],
+            Multiple: [
+              { text: "A and B only", correct: false, id: 1, letter: "A" },
+              { text: "B and D only", correct: false, id: 2, letter: "B" },
+              { text: "A and C only", correct: true, id: 3, letter: "C" },
+              { text: "A, C and D only", correct: false, id: 4, letter: "D" },
+            ],
+            default: [
+              { text: "Option A", correct: true, id: 1, letter: "A" },
+              { text: "Option B", correct: false, id: 2, letter: "B" },
+              { text: "Option C", correct: false, id: 3, letter: "C" },
+              { text: "Option D", correct: false, id: 4, letter: "D" },
+            ],
+          };
+
+          return defaultOptions[type] || defaultOptions.default;
+        },
+
+        setupEventListeners() {
+          // Navigation buttons
+          document
+            .getElementById("prevBtn")
+            .addEventListener("click", () => this.navigate(-1));
+          document
+            .getElementById("nextBtn")
+            .addEventListener("click", () => this.navigate(1));
+          document
+            .getElementById("submitBtn")
+            .addEventListener("click", () => this.submitAnswer());
+          document
+            .getElementById("showExplanation")
+            .addEventListener("click", () => this.toggleExplanation());
+
+          // Timer control
+          document
+            .getElementById("timerToggle")
+            .addEventListener("click", () => this.toggleTimer());
+
+          // Bookmark and review
+          document
+            .getElementById("bookmarkToggle")
+            .addEventListener("click", () => this.toggleBookmark());
+          document
+            .getElementById("markForReview")
+            .addEventListener("click", () => this.toggleMarkForReview());
+
+          // Filters
+          document
+            .getElementById("applyFilters")
+            .addEventListener("click", () => this.applyFilters());
+          document
+            .getElementById("resetFilters")
+            .addEventListener("click", () => this.resetFilters());
+
+          // Shuffle questions
+          document
+            .getElementById("shuffleQuestions")
+            .addEventListener("click", () => this.shuffleQuestions());
+
+          // Reset session
+          document
+            .getElementById("resetSessionBtn")
+            .addEventListener("click", () => this.resetSession());
+
+          // Copy explanation
+          document
+            .getElementById("copyExplanation")
+            .addEventListener("click", () => this.copyExplanation());
+
+          // Copy thinker info
+          document
+            .getElementById("copyThinkerInfo")
+            .addEventListener("click", () => this.copyThinkerInfo());
+
+          // View detailed stats
+          document
+            .getElementById("viewDetailedStats")
+            .addEventListener("click", () => this.showDetailedStats());
+
+          // Dark mode toggle
+          document
+            .getElementById("darkModeToggle")
+            .addEventListener("click", () => {
+              document.documentElement.classList.toggle("dark");
+              localStorage.setItem(
+                "darkMode",
+                document.documentElement.classList.contains("dark"),
+              );
+            });
+
+          // Question list item clicks
+          document
+            .getElementById("questionsList")
+            .addEventListener("click", (e) => {
+              const questionItem = e.target.closest(".question-item");
+              if (questionItem) {
+                const questionId = parseInt(questionItem.dataset.questionId);
+                const questionIndex = this.filteredQuestions.findIndex(
+                  (q) => q.id === questionId.toString(),
+                );
+                if (questionIndex !== -1) {
+                  this.currentQuestionIndex = questionIndex;
+                  this.updateDisplay();
+                }
+              }
+            });
+
+          // List style toggle
+          document
+            .getElementById("toggleListStyle")
+            .addEventListener("click", () => this.toggleListStyle());
+
+          // Modal close
+          document.querySelectorAll("[data-modal-close]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              document.getElementById("statsModal").classList.add("hidden");
+            });
+          });
+        },
+
+        setupKeyboardShortcuts() {
+          document.addEventListener("keydown", (e) => {
+            // Only process if not in input field
+            if (
+              e.target.tagName === "INPUT" ||
+              e.target.tagName === "TEXTAREA" ||
+              e.target.isContentEditable
+            )
+              return;
+
+            switch (e.key) {
+              case "ArrowLeft":
+                this.navigate(-1);
+                break;
+              case "ArrowRight":
+                this.navigate(1);
+                break;
+              case "1":
+              case "2":
+              case "3":
+              case "4":
+                this.selectOptionByNumber(parseInt(e.key));
+                break;
+              case " ":
+                e.preventDefault();
+                this.toggleExplanation();
+                break;
+              case "b":
+                this.toggleBookmark();
+                break;
+              case "r":
+                this.toggleMarkForReview();
+                break;
+              case "s":
+                this.submitAnswer();
+                break;
+            }
+          });
+        },
+
+        selectOptionByNumber(number) {
+          const currentQuestion =
+            this.filteredQuestions[this.currentQuestionIndex];
+          if (number >= 1 && number <= currentQuestion.options.length) {
+            this.userAnswers[currentQuestion.id] = number;
+            this.renderOptions(currentQuestion);
+            this.showNotification(
+              `Selected option ${String.fromCharCode(64 + number)}`,
+            );
+          }
+        },
+
+        navigate(direction) {
+          // Record time spent on current question
+          this.recordTimeSpent();
+
+          const newIndex = this.currentQuestionIndex + direction;
+          if (newIndex >= 0 && newIndex < this.filteredQuestions.length) {
+            this.currentQuestionIndex = newIndex;
+            this.updateDisplay();
+            this.showNotification(
+              `Question ${newIndex + 1} of ${this.filteredQuestions.length}`,
+            );
+          }
+        },
+
+        submitAnswer() {
+          const currentQuestion =
+            this.filteredQuestions[this.currentQuestionIndex];
+          const userAnswer = this.userAnswers[currentQuestion.id];
+
+          if (!userAnswer) {
+            this.showNotification("Please select an answer first!", "error");
+            return;
+          }
+
+          // Find correct answer
+          const correctOption = currentQuestion.options.find(
+            (opt) => opt.correct,
+          );
+
+          // Mark options
+          const optionElements = document.querySelectorAll(".option");
+          optionElements.forEach((option) => {
+            option.classList.remove("selected", "correct", "incorrect");
+
+            const optionId = parseInt(option.dataset.optionId);
+            const isUserAnswer = optionId === userAnswer;
+            const isCorrect = optionId === correctOption.id;
+
+            if (isCorrect) {
+              option.classList.add("correct");
+            } else if (isUserAnswer && !isCorrect) {
+              option.classList.add("incorrect");
+            }
+          });
+
+          // Update statistics
+          if (userAnswer === correctOption.id) {
+            this.sessionStats.correct++;
+            this.sessionStats.difficultyPerformance[currentQuestion.difficulty]
+              .correct++;
+            this.updateTopicPerformance(currentQuestion.topic, true);
+            this.updateThinkerPerformance(currentQuestion.thinker, true);
+            this.showNotification("Correct answer! ✓", "success");
+          } else {
+            this.sessionStats.incorrect++;
+            this.showNotification(
+              `Incorrect. The correct answer is ${correctOption.letter}.`,
+              "error",
+            );
+          }
+
+          this.sessionStats.difficultyPerformance[currentQuestion.difficulty]
+            .total++;
+          this.sessionStats.totalAnswered++;
+
+          // Update UI
+          this.updateStats();
+          document.getElementById("submitBtn").disabled = true;
+
+          // Save to localStorage
+          this.saveProgress();
+
+          // Show explanation after a short delay
+          setTimeout(() => {
+            this.toggleExplanation(true);
+          }, 800);
+        },
+
+        toggleExplanation(show = null) {
+          const explanationContainer = document.getElementById(
+            "explanationContainer",
+          );
+          const showExplanationBtn = document.getElementById("showExplanation");
+
+          if (show === null) {
+            show = !explanationContainer.classList.contains("show");
+          }
+
+          if (show) {
+            explanationContainer.classList.add("show");
+            showExplanationBtn.innerHTML =
+              '<i class="fas fa-eye-slash mr-1"></i>Hide';
+          } else {
+            explanationContainer.classList.remove("show");
+            showExplanationBtn.innerHTML =
+              '<i class="fas fa-eye mr-1"></i>Explanation';
+          }
+        },
+
+        copyExplanation() {
+          const explanationText =
+            document.getElementById("explanationText").textContent;
+          navigator.clipboard.writeText(explanationText).then(() => {
+            this.showNotification(
+              "Explanation copied to clipboard!",
+              "success",
+            );
+          });
+        },
+
+        copyThinkerInfo() {
+          const thinkerName =
+            document.getElementById("thinkerName").textContent;
+          const thinkerDescription =
+            document.getElementById("thinkerDescription").textContent;
+          const text = `${thinkerName}\n\n${thinkerDescription}`;
+          navigator.clipboard.writeText(text).then(() => {
+            this.showNotification("Thinker information copied!", "success");
+          });
+        },
+
+        toggleBookmark() {
+          const currentQuestion =
+            this.filteredQuestions[this.currentQuestionIndex];
+          const bookmarkBtn = document.getElementById("bookmarkToggle");
+
+          if (this.bookmarks.has(currentQuestion.id)) {
+            this.bookmarks.delete(currentQuestion.id);
+            bookmarkBtn.innerHTML = '<i class="far fa-bookmark"></i>';
+            this.showNotification("Removed from bookmarks");
+          } else {
+            this.bookmarks.add(currentQuestion.id);
+            bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i>';
+            this.showNotification("Added to bookmarks ★");
+          }
+
+          this.updateQuestionsList();
+          this.saveProgress();
+        },
+
+        toggleMarkForReview() {
+          const currentQuestion =
+            this.filteredQuestions[this.currentQuestionIndex];
+          const reviewBtn = document.getElementById("markForReview");
+
+          if (this.markedForReview.has(currentQuestion.id)) {
+            this.markedForReview.delete(currentQuestion.id);
+            reviewBtn.classList.remove("bg-review/30");
+            this.showNotification("Removed from review");
+          } else {
+            this.markedForReview.add(currentQuestion.id);
+            reviewBtn.classList.add("bg-review/30");
+            this.showNotification("Marked for review ⚑");
+          }
+
+          this.updateQuestionsList();
+          this.updateStats();
+          this.saveProgress();
+        },
+
+        shuffleQuestions() {
+          if (confirm("Shuffle all questions in the current list?")) {
+            for (let i = this.filteredQuestions.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [this.filteredQuestions[i], this.filteredQuestions[j]] = [
+                this.filteredQuestions[j],
+                this.filteredQuestions[i],
+              ];
+            }
+            this.currentQuestionIndex = 0;
+            this.updateDisplay();
+            this.generateQuestionsList();
+            this.showNotification("Questions shuffled!");
+          }
+        },
+
+        toggleListStyle() {
+          const questionsList = document.getElementById("questionsList");
+          const toggleBtn = document.getElementById("toggleListStyle");
+
+          if (questionsList.classList.contains("grid-cols-5")) {
+            questionsList.classList.remove("grid-cols-5");
+            questionsList.classList.add("grid-cols-4");
+            toggleBtn.innerHTML = '<i class="fas fa-list"></i>';
+          } else {
+            questionsList.classList.remove("grid-cols-4");
+            questionsList.classList.add("grid-cols-5");
+            toggleBtn.innerHTML = '<i class="fas fa-th"></i>';
+          }
+        },
+
+        applyFilters() {
+          const thinker = document.getElementById("thinkerFilter").value;
+          const type = document.getElementById("typeFilter").value;
+          const difficulty = document.getElementById("difficultyFilter").value;
+          const yearRange = document.getElementById("yearFilter").value;
+
+          this.filteredQuestions = this.questions.filter((q) => {
+            const thinkerMatch = thinker === "all" || q.thinker === thinker;
+            const typeMatch = type === "all" || q.type === type;
+            const difficultyMatch =
+              difficulty === "all" || q.difficulty === difficulty;
+
+            let yearMatch = true;
+            if (yearRange !== "all") {
+              const year = parseInt(q.year);
+              if (!isNaN(year)) {
+                switch (yearRange) {
+                  case "2023-2024":
+                    yearMatch = year >= 2023;
+                    break;
+                  case "2020-2022":
+                    yearMatch = year >= 2020 && year <= 2022;
+                    break;
+                  case "2015-2019":
+                    yearMatch = year >= 2015 && year <= 2019;
+                    break;
+                  case "2010-2014":
+                    yearMatch = year >= 2010 && year <= 2014;
+                    break;
+                  case "before-2010":
+                    yearMatch = year < 2010;
+                    break;
+                }
+              }
+            }
+
+            return thinkerMatch && typeMatch && difficultyMatch && yearMatch;
+          });
+
+          // Count active filters
+          let activeFilters = 0;
+          if (thinker !== "all") activeFilters++;
+          if (type !== "all") activeFilters++;
+          if (difficulty !== "all") activeFilters++;
+          if (yearRange !== "all") activeFilters++;
+          document.getElementById("activeFiltersCount").textContent =
+            `${activeFilters} active`;
+
+          this.currentQuestionIndex = 0;
+          this.updateDisplay();
+          this.generateQuestionsList();
+          this.showNotification(
+            `Filtered to ${this.filteredQuestions.length} questions`,
+          );
+        },
+
+        resetFilters() {
+          document.getElementById("thinkerFilter").value = "all";
+          document.getElementById("typeFilter").value = "all";
+          document.getElementById("difficultyFilter").value = "all";
+          document.getElementById("yearFilter").value = "all";
+          document.getElementById("activeFiltersCount").textContent =
+            "0 active";
+          this.applyFilters();
+        },
+
+        resetSession() {
+          if (
+            confirm(
+              "Are you sure you want to reset the session? All progress will be lost.",
+            )
+          ) {
+            this.userAnswers = {};
+            this.userTimeSpent = {};
+            this.bookmarks.clear();
+            this.markedForReview.clear();
+            this.sessionStats = {
+              correct: 0,
+              incorrect: 0,
+              skipped: 0,
+              totalAnswered: 0,
+              topicPerformance: {},
+              thinkerPerformance: {},
+              difficultyPerformance: {
+                easy: { correct: 0, total: 0 },
+                medium: { correct: 0, total: 0 },
+                hard: { correct: 0, total: 0 },
+              },
+            };
+            this.currentQuestionIndex = 0;
+            this.timer = 0;
+            this.updateDisplay();
+            this.updateStats();
+            this.updateQuestionsList();
+            this.updateTimerDisplay();
+            localStorage.removeItem("paper2Unit1Progress");
+            this.showNotification("Session reset successfully");
+          }
+        },
+
+        updateDisplay() {
+          if (this.filteredQuestions.length === 0) {
+            document.getElementById("questionText").textContent =
+              "No questions found with current filters.";
+            return;
+          }
+
+          const currentQuestion =
+            this.filteredQuestions[this.currentQuestionIndex];
+
+          // Start timing for this question
+          this.questionStartTime = Date.now();
+
+          // Update question content
+          this.renderQuestionContent(currentQuestion);
+
+          // Update question metadata
+          document.getElementById("questionType").textContent =
+            currentQuestion.type;
+          document.getElementById("questionYear").textContent =
+            currentQuestion.year;
+          document.getElementById("questionTopic").textContent =
+            currentQuestion.topic;
+          document.getElementById("questionDifficulty").textContent =
+            currentQuestion.difficulty.charAt(0).toUpperCase() +
+            currentQuestion.difficulty.slice(1);
+          document.getElementById("questionDifficulty").className =
+            `px-2 py-0.5 badge-${currentQuestion.difficulty} rounded-full text-xs`;
+
+          // Update options
+          this.renderOptions(currentQuestion);
+
+          // Update explanation
+          document.getElementById("explanationText").innerHTML =
+            currentQuestion.explanationHtml || currentQuestion.explanation;
+          document
+            .getElementById("explanationContainer")
+            .classList.remove("show");
+          document.getElementById("showExplanation").innerHTML =
+            '<i class="fas fa-eye mr-1"></i>Explanation';
+
+          // Update navigation buttons
+          document.getElementById("prevBtn").disabled =
+            this.currentQuestionIndex === 0;
+          document.getElementById("nextBtn").disabled =
+            this.currentQuestionIndex === this.filteredQuestions.length - 1;
+
+          // Update current question number
+          document.getElementById("currentQuestion").textContent =
+            this.currentQuestionIndex + 1;
+
+          // Update progress
+          this.updateProgress();
+
+          // Update bookmark button
+          const bookmarkBtn = document.getElementById("bookmarkToggle");
+          if (this.bookmarks.has(currentQuestion.id)) {
+            bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i>';
+          } else {
+            bookmarkBtn.innerHTML = '<i class="far fa-bookmark"></i>';
+          }
+
+          // Update review button
+          const reviewBtn = document.getElementById("markForReview");
+          if (this.markedForReview.has(currentQuestion.id)) {
+            reviewBtn.classList.add("bg-review/30");
+          } else {
+            reviewBtn.classList.remove("bg-review/30");
+          }
+
+          // Update question card border based on type
+          this.updateQuestionCardType(currentQuestion.type);
+
+          // Update thinker info
+          this.updateThinkerInfo(currentQuestion.thinker);
+
+          // Enable submit button if not answered
+          document.getElementById("submitBtn").disabled =
+            !!this.userAnswers[currentQuestion.id];
+
+          // Update time spent on this question
+          const timeSpent = this.userTimeSpent[currentQuestion.id] || 0;
+          document.querySelector("#questionTime span").textContent =
+            `${timeSpent}s`;
+
+          // Update question list active state
+          this.updateQuestionsList();
+
+          // Update topic performance display
+          this.updateTopicPerformanceDisplay();
+        },
+
+        renderQuestionContent(question) {
+          const questionContent = document.getElementById("questionContent");
+          questionContent.innerHTML = "";
+
+          // Add question text
+          const questionText = document.createElement("div");
+          questionText.className = "mb-4";
+          questionText.innerHTML = `<h3 class="font-semibold text-base mb-2">${question.htmlContent || question.text}</h3>`;
+          questionContent.appendChild(questionText);
+
+          // Add statement list if exists
+          if (question.statementList) {
+            const statementContainer = document.createElement("div");
+            statementContainer.innerHTML = question.statementList;
+            questionContent.appendChild(statementContainer);
+          }
+
+          // Add match table if exists
+          if (question.matchTable) {
+            const tableContainer = document.createElement("div");
+            tableContainer.innerHTML = question.matchTable;
+            questionContent.appendChild(tableContainer);
+          }
+        },
+
+        renderOptions(question) {
+          const optionsContainer = document.getElementById("optionsContainer");
+          optionsContainer.innerHTML = "";
+
+          question.options.forEach((option, index) => {
+            const optionId = index + 1;
+            const optionElement = document.createElement("div");
+            optionElement.className =
+              "option p-3 border border-gray-200 dark:border-gray-700 rounded text-sm hover:border-paper2/50 transition-all duration-200";
+            optionElement.dataset.optionId = optionId;
+
+            // Check if this option was previously selected
+            const isSelected = this.userAnswers[question.id] === optionId;
+            const isAnswered = !!this.userAnswers[question.id];
+
+            if (isSelected) {
+              optionElement.classList.add("selected");
+            }
+
+            optionElement.innerHTML = `
+              <div class="flex items-center">
+                <span class="w-7 h-7 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 mr-3 font-medium text-sm border border-gray-300 dark:border-gray-600">
+                  ${String.fromCharCode(65 + index)}
+                </span>
+                <span class="text-sm flex-1">${option.text}</span>
+                ${isAnswered && option.correct ? '<i class="fas fa-check text-green-500 ml-2"></i>' : ""}
+              </div>
+            `;
+
+            if (!isAnswered) {
+              optionElement.addEventListener("click", () => {
+                this.userAnswers[question.id] = optionId;
+
+                // Remove selected class from all options
+                document.querySelectorAll(".option").forEach((opt) => {
+                  opt.classList.remove("selected");
+                });
+
+                // Add selected class to clicked option
+                optionElement.classList.add("selected");
+
+                this.saveProgress();
+              });
+            }
+
+            optionsContainer.appendChild(optionElement);
+          });
+        },
+
+        updateQuestionCardType(type) {
+          const questionCard = document.getElementById("questionCard");
+          // Remove all type borders
+          questionCard.classList.remove(
+            "border-type-paper2",
+            "border-type-pyq",
+            "border-type-conceptual",
+            "border-type-application",
+            "border-type-assertion",
+          );
+
+          // Add appropriate border based on type
+          const typeClass = `border-type-${type.toLowerCase()}`;
+          questionCard.classList.add(typeClass);
+        },
+
+        updateProgress() {
+          const progress =
+            ((this.currentQuestionIndex + 1) / this.filteredQuestions.length) *
+            100;
+          document.getElementById("progressBar").style.width = `${progress}%`;
+          document.getElementById("progressPercent").textContent =
+            `${Math.round(progress)}%`;
+
+          // Update completion percentage
+          const answeredCount = Object.keys(this.userAnswers).length;
+          const completion =
+            (answeredCount / this.filteredQuestions.length) * 100;
+          document.getElementById("completion").textContent =
+            `${Math.round(completion)}%`;
+        },
+
+        updateStats() {
+          document.getElementById("correctCount").textContent =
+            this.sessionStats.correct;
+          document.getElementById("incorrectCount").textContent =
+            this.sessionStats.incorrect;
+          document.getElementById("skippedCount").textContent =
+            this.sessionStats.skipped;
+          document.getElementById("reviewCount").textContent =
+            this.markedForReview.size;
+
+          // Calculate percentages
+          const totalAnswered = this.sessionStats.totalAnswered;
+          const correctPercent =
+            totalAnswered > 0
+              ? Math.round((this.sessionStats.correct / totalAnswered) * 100)
+              : 0;
+          const incorrectPercent =
+            totalAnswered > 0
+              ? Math.round((this.sessionStats.incorrect / totalAnswered) * 100)
+              : 0;
+          const skippedPercent =
+            this.filteredQuestions.length > 0
+              ? Math.round(
+                  (this.sessionStats.skipped / this.filteredQuestions.length) *
+                    100,
+                )
+              : 0;
+
+          document.getElementById("accuracy").textContent =
+            `${correctPercent}%`;
+          document.getElementById("correctPercent").textContent =
+            `${correctPercent}%`;
+          document.getElementById("incorrectPercent").textContent =
+            `${incorrectPercent}%`;
+          document.getElementById("skippedPercent").textContent =
+            `${skippedPercent}%`;
+
+          // Calculate average time per question
+          const totalTime = Object.values(this.userTimeSpent).reduce(
+            (a, b) => a + b,
+            0,
+          );
+          const avgTime =
+            totalAnswered > 0 ? Math.round(totalTime / totalAnswered) : 0;
+          document.getElementById("timePerQuestion").textContent =
+            `${avgTime}s`;
+        },
+
+        updateTopicPerformance(topic, isCorrect) {
+          if (!this.sessionStats.topicPerformance[topic]) {
+            this.sessionStats.topicPerformance[topic] = {
+              correct: 0,
+              total: 0,
+            };
+          }
+          this.sessionStats.topicPerformance[topic].total++;
+          if (isCorrect) {
+            this.sessionStats.topicPerformance[topic].correct++;
+          }
+        },
+
+        updateThinkerPerformance(thinker, isCorrect) {
+          if (!this.sessionStats.thinkerPerformance[thinker]) {
+            this.sessionStats.thinkerPerformance[thinker] = {
+              correct: 0,
+              total: 0,
+            };
+          }
+          this.sessionStats.thinkerPerformance[thinker].total++;
+          if (isCorrect) {
+            this.sessionStats.thinkerPerformance[thinker].correct++;
+          }
+        },
+
+        updateTopicPerformanceDisplay() {
+          const container = document.getElementById("topicPerformance");
+          container.innerHTML = "";
+
+          Object.entries(this.sessionStats.topicPerformance).forEach(
+            ([topic, stats]) => {
+              if (stats.total > 0) {
+                const percentage = Math.round(
+                  (stats.correct / stats.total) * 100,
+                );
+                const color = this.topicColors[topic] || "#059669";
+
+                const badge = document.createElement("div");
+                badge.className =
+                  "inline-flex items-center text-xs px-2 py-0.5 rounded-full";
+                badge.style.backgroundColor = `${color}20`;
+                badge.style.color = color;
+                badge.style.border = `1px solid ${color}40`;
+                badge.innerHTML = `
+                <span class="font-medium">${topic.split(" ")[0]}</span>
+                <span class="ml-1">${percentage}%</span>
+              `;
+                badge.title = `${topic}: ${stats.correct}/${stats.total} correct (${percentage}%)`;
+                container.appendChild(badge);
+              }
+            },
+          );
+        },
+
+        generateQuestionsList() {
+          const questionsList = document.getElementById("questionsList");
+          questionsList.innerHTML = "";
+
+          this.filteredQuestions.forEach((question, index) => {
+            const questionItem = document.createElement("button");
+            questionItem.className = `
+              question-item w-9 h-9 rounded flex items-center justify-center font-medium text-xs relative
+              ${
+                index === this.currentQuestionIndex
+                  ? "bg-paper2 text-white shadow-md"
+                  : "bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+              }
+              ${
+                this.userAnswers[question.id]
+                  ? this.userAnswers[question.id] ===
+                    question.options.find((opt) => opt.correct).id
+                    ? "border-2 border-green-500"
+                    : "border-2 border-red-500"
+                  : ""
+              }
+              ${this.bookmarks.has(question.id) ? "ring-2 ring-yellow-400 ring-offset-1" : ""}
+              ${this.markedForReview.has(question.id) ? "border-2 border-yellow-500" : ""}
+            `;
+            questionItem.dataset.questionId = question.id;
+            questionItem.textContent = index + 1;
+            questionItem.title = `Question ${index + 1}: ${question.topic} (${question.thinker})`;
+
+            // Add difficulty indicator
+            const difficultyDot = document.createElement("div");
+            difficultyDot.className = `absolute -top-1 -right-1 w-2 h-2 rounded-full ${
+              question.difficulty === "easy"
+                ? "bg-green-500"
+                : question.difficulty === "medium"
+                  ? "bg-yellow-500"
+                  : "bg-red-500"
+            }`;
+            questionItem.appendChild(difficultyDot);
+
+            questionsList.appendChild(questionItem);
+          });
+
+          document.getElementById("filteredCount").textContent =
+            `${this.filteredQuestions.length} question${this.filteredQuestions.length !== 1 ? "s" : ""}`;
+        },
+
+        updateQuestionsList() {
+          const questionItems = document.querySelectorAll(".question-item");
+          questionItems.forEach((item, index) => {
+            const questionId = item.dataset.questionId;
+            const question = this.filteredQuestions.find(
+              (q) => q.id === questionId,
+            );
+
+            item.classList.remove(
+              "bg-paper2",
+              "text-white",
+              "border-green-500",
+              "border-red-500",
+              "ring-yellow-400",
+              "border-yellow-500",
+              "shadow-md",
+            );
+
+            // Active question
+            if (index === this.currentQuestionIndex) {
+              item.classList.add("bg-paper2", "text-white", "shadow-md");
+            }
+
+            // Answered questions
+            if (this.userAnswers[questionId]) {
+              const correctOption = question.options.find((opt) => opt.correct);
+              if (this.userAnswers[questionId] === correctOption.id) {
+                item.classList.add("border-2", "border-green-500");
+              } else {
+                item.classList.add("border-2", "border-red-500");
+              }
+            }
+
+            // Bookmarks
+            if (this.bookmarks.has(questionId)) {
+              item.classList.add("ring-2", "ring-yellow-400", "ring-offset-1");
+            }
+
+            // Marked for review
+            if (this.markedForReview.has(questionId)) {
+              item.classList.add("border-2", "border-yellow-500");
+            }
+          });
+        },
+
+        updateThinkerInfo(thinkerName) {
+          if (this.thinkerInfo[thinkerName]) {
+            const thinker = this.thinkerInfo[thinkerName];
+            document.getElementById("thinkerName").textContent = thinkerName;
+            document.getElementById("thinkerContributions").textContent =
+              thinker.contributions;
+            document.getElementById("thinkerDescription").textContent =
+              thinker.description;
+            document.getElementById("thinkerPeriod").textContent =
+              thinker.period;
+            document.getElementById("thinkerSchool").textContent =
+              thinker.school;
+
+            // Update key concepts
+            const keyConceptsContainer = document.getElementById("keyConcepts");
+            keyConceptsContainer.innerHTML = "";
+            thinker.keyConcepts.forEach((concept) => {
+              const conceptTag = document.createElement("span");
+              conceptTag.className =
+                "px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs";
+              conceptTag.textContent = concept;
+              keyConceptsContainer.appendChild(conceptTag);
+            });
+          } else {
+            document.getElementById("thinkerName").textContent =
+              "Multiple Thinkers";
+            document.getElementById("thinkerContributions").textContent =
+              "Various sociological theories";
+            document.getElementById("thinkerDescription").textContent =
+              "This question covers concepts from multiple sociological thinkers. Select a specific thinker from the filters to see detailed information.";
+            document.getElementById("thinkerPeriod").textContent = "Various";
+            document.getElementById("thinkerSchool").textContent =
+              "Multiple Schools";
+            document.getElementById("keyConcepts").innerHTML = `
+              <span class="px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs">Comparative Analysis</span>
+              <span class="px-2 py-0.5 bg-paper2/10 text-paper2 rounded-full text-xs">Theoretical Synthesis</span>
+            `;
+          }
+        },
+
+        startTimer() {
+          this.timerInterval = setInterval(() => {
+            if (this.isTimerRunning) {
+              this.timer++;
+              this.updateTimerDisplay();
+            }
+          }, 1000);
+        },
+
+        toggleTimer() {
+          this.isTimerRunning = !this.isTimerRunning;
+          const timerIcon = document.getElementById("timerIcon");
+          if (this.isTimerRunning) {
+            timerIcon.className = "fas fa-pause";
+            this.showNotification("Timer resumed");
+          } else {
+            timerIcon.className = "fas fa-play";
+            this.showNotification("Timer paused");
+          }
+        },
+
+        updateTimerDisplay() {
+          const minutes = Math.floor(this.timer / 60)
+            .toString()
+            .padStart(2, "0");
+          const seconds = (this.timer % 60).toString().padStart(2, "0");
+          document.getElementById("timer").textContent =
+            `${minutes}:${seconds}`;
+        },
+
+        recordTimeSpent() {
+          if (this.questionStartTime) {
+            const currentQuestion =
+              this.filteredQuestions[this.currentQuestionIndex];
+            if (currentQuestion) {
+              const timeSpent = Math.floor(
+                (Date.now() - this.questionStartTime) / 1000,
+              );
+              const previousTime = this.userTimeSpent[currentQuestion.id] || 0;
+              this.userTimeSpent[currentQuestion.id] = previousTime + timeSpent;
+            }
+          }
+          this.questionStartTime = Date.now();
+        },
+
+        showDetailedStats() {
+          const modal = document.getElementById("statsModal");
+          const accuracy =
+            this.sessionStats.totalAnswered > 0
+              ? Math.round(
+                  (this.sessionStats.correct /
+                    this.sessionStats.totalAnswered) *
+                    100,
+                )
+              : 0;
+
+          document.getElementById("modalAccuracy").textContent = `${accuracy}%`;
+
+          const totalMinutes = Math.floor(this.timer / 60);
+          const totalSeconds = this.timer % 60;
+          document.getElementById("modalTime").textContent =
+            `${totalMinutes.toString().padStart(2, "0")}:${totalSeconds.toString().padStart(2, "0")}`;
+
+          // Difficulty stats
+          const difficultyStats = document.getElementById("difficultyStats");
+          difficultyStats.innerHTML = "";
+
+          Object.entries(this.sessionStats.difficultyPerformance).forEach(
+            ([difficulty, stats]) => {
+              if (stats.total > 0) {
+                const percentage = Math.round(
+                  (stats.correct / stats.total) * 100,
+                );
+                const color =
+                  difficulty === "easy"
+                    ? "green"
+                    : difficulty === "medium"
+                      ? "yellow"
+                      : "red";
+                difficultyStats.innerHTML += `
+                <div class="flex items-center justify-between">
+                  <span class="text-xs capitalize">${difficulty}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-medium">${stats.correct}/${stats.total}</span>
+                    <span class="text-xs font-medium text-${color}-600">${percentage}%</span>
+                  </div>
+                </div>
+              `;
+              }
+            },
+          );
+
+          // Thinker stats
+          const thinkerStats = document.getElementById("thinkerStats");
+          thinkerStats.innerHTML = "";
+
+          Object.entries(this.sessionStats.thinkerPerformance).forEach(
+            ([thinker, stats]) => {
+              if (stats.total > 0) {
+                const percentage = Math.round(
+                  (stats.correct / stats.total) * 100,
+                );
+                thinkerStats.innerHTML += `
+                <div class="flex items-center justify-between">
+                  <span class="text-xs">${thinker}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-medium">${stats.correct}/${stats.total}</span>
+                    <span class="text-xs font-medium ${percentage >= 70 ? "text-green-600" : percentage >= 50 ? "text-yellow-600" : "text-red-600"}">${percentage}%</span>
+                  </div>
+                </div>
+              `;
+              }
+            },
+          );
+
+          modal.classList.remove("hidden");
+        },
+
+        showNotification(message, type = "info") {
+          const toast = document.getElementById("notificationToast");
+          const text = document.getElementById("notificationText");
+
+          // Update border color based on type
+          const borderColor =
+            type === "success"
+              ? "border-green-500"
+              : type === "error"
+                ? "border-red-500"
+                : "border-blue-500";
+
+          toast.className = `fixed top-4 right-4 z-50 ${borderColor}`;
+          text.textContent = message;
+          toast.classList.remove("hidden");
+
+          // Auto hide after 3 seconds
+          setTimeout(() => {
+            toast.classList.add("hidden");
+          }, 3000);
+        },
+
+        updateTotalQuestionsCount() {
+          document.getElementById("totalQuestionsCount").textContent =
+            this.questions.length;
+        },
+
+        initializeDataPersistence() {
+          const savedProgress = localStorage.getItem("paper2Unit1Progress");
+          if (savedProgress) {
+            try {
+              const progress = JSON.parse(savedProgress);
+              this.userAnswers = progress.userAnswers || {};
+              this.bookmarks = new Set(progress.bookmarks || []);
+              this.markedForReview = new Set(progress.markedForReview || []);
+              this.sessionStats = progress.sessionStats || this.sessionStats;
+              this.userTimeSpent = progress.userTimeSpent || {};
+
+              // Restore timer if it was running
+              this.timer = progress.timer || 0;
+              this.updateTimerDisplay();
+
+              this.showNotification("Previous session restored", "success");
+            } catch (e) {
+              console.error("Error loading saved progress:", e);
+            }
+          }
+        },
+
+        saveProgress() {
+          const progress = {
+            userAnswers: this.userAnswers,
+            bookmarks: Array.from(this.bookmarks),
+            markedForReview: Array.from(this.markedForReview),
+            sessionStats: this.sessionStats,
+            userTimeSpent: this.userTimeSpent,
+            timer: this.timer,
+          };
+          localStorage.setItem("paper2Unit1Progress", JSON.stringify(progress));
+        },
+      };
+
+      // Initialize the quiz when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        quizEngine.init();
+
+        // Initialize dark mode
+        if (localStorage.getItem("darkMode") === "true") {
+          document.documentElement.classList.add("dark");
+        }
+      });
+    </script>
+  </body>
+</html>
