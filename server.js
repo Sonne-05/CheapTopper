@@ -11,7 +11,7 @@ const PORT = 3000;
 const SECRET_KEY = "super_secret_key_123"; // In prod, this goes in .env file
 
 // ★★★ PASTE YOUR GOOGLE CLIENT ID HERE ★★★
-const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID_HERE";
+const GOOGLE_CLIENT_ID = "114721398169-gb3it5q7i73spsua26q254ecp91917eo.apps.googleusercontent.com";
 const client = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 // --- MIDDLEWARE ---
@@ -150,3 +150,4 @@ app.get("/dashboard", (req, res) => {
 app.listen(PORT, () => {
   console.log(`🚀 Server running professionally on http://localhost:${PORT}`);
 });
+
